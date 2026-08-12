@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YAMI — Yellow Analytical Modernity Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0f172a; --navy:#1e3a5f; --muted:#64748b; --border:#e2e8f0;
+  --bg:#f1f5f9; --white:#fff; --radius:14px;
+  --gold:#c9a227;
+  --shadow:0 2px 14px rgba(0,0,0,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+/* HERO */
+.hero{background:var(--white);text-align:center;padding:2.4rem 1.5rem 1.8rem;border-bottom:1px solid var(--border)}
+.hero h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--navy)}
+.hero p{margin-top:.35rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:1fr 580px;gap:1.5rem;max-width:1600px;margin:0 auto;padding:1.5rem;align-items:start}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{order:-1}
+}
+
+/* QUESTION TABLE */
+.qtable{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow)}
+.qtable>*:first-child{border-top-left-radius:var(--radius);border-top-right-radius:var(--radius)}
+.qtable>*:last-child{border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius)}
+.qghead{padding:.7rem 1.1rem;font-size:.92rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.05em;background:var(--navy);color:white}
+
+.qrow{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.qfoot{padding:.85rem 1.1rem;font-size:.9rem;font-weight:700;color:white;background:var(--navy);border-bottom:1px solid #14293f}
+.qfoot:last-child{border-bottom:none}
+.qfoot a{color:white}
+.qlabel{flex:1 1 0%;min-width:0;padding:.7rem .95rem;display:flex;flex-direction:column;justify-content:center;
+  font-size:.81rem;line-height:1.4}
+.qlabel b{font-weight:700;color:var(--navy)}
+.qlabel span{color:var(--muted);font-weight:500;margin-top:.15rem}
+.qanswer{flex:0 0 340px;max-width:340px;padding:.5rem .8rem;display:flex;align-items:center;
+  border-left:1px solid var(--border);background:#fafbfc}
+
+/* Custom dropdown — a native <select> can't line-clamp its options, so
+   answers get their own small popover list instead. */
+.cdrop{position:relative;width:100%}
+.cdrop-btn{width:100%;height:36px;padding:0 .55rem;border:1.5px solid var(--border);border-radius:4px;
+  font-family:'Inter',sans-serif;font-size:.77rem;color:var(--ink);background:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.cdrop-btn-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;text-align:left}
+.cdrop-caret{color:var(--muted);flex-shrink:0}
+.cdrop-btn:focus{outline:none;border-color:#94a3b8}
+.cdrop-btn.answered{border-color:var(--gold)}
+.cdrop-menu{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--white);
+  border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.14);z-index:20;
+  max-height:min(360px,65vh);overflow-y:auto}
+.cdrop-menu.open{display:block}
+.cdrop-menu.drop-up{top:auto;bottom:calc(100% + 4px)}
+.cdrop-opt{padding:.5rem .65rem;font-size:.72rem;line-height:1.4;color:var(--ink);cursor:pointer;
+  border-bottom:1px solid var(--border);display:flex;gap:.5rem}
+.cdrop-opt:last-child{border-bottom:none}
+.cdrop-opt:hover{background:#fffbeb}
+.lvl{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;font-weight:800;color:#3f3000;margin-top:1px}
+.lvl3{background:#d9a520}.lvl2{background:#efd88f}.lvl1{background:#faf0d2;border:1px solid #e7dcb8}
+
+@media(max-width:640px){
+  .qrow{flex-direction:column}
+  .qlabel,.qanswer{flex:1 1 auto;max-width:none}
+  .qanswer{border-left:none;border-top:1px solid var(--border)}
+}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:16px}
+.dcard{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;text-align:center}
+.method-field{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.5rem}
+.method-field label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.method-input{width:200px;border:1.5px solid var(--border);border-radius:5px;background:var(--white);
+  text-align:center;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:.35rem .5rem}
+.method-input:focus{outline:none;border-color:var(--gold)}
+.live-flower{width:100%;height:auto;max-width:540px;display:block;margin:0 auto;cursor:pointer}
+.seal-hint{font-size:.72rem;color:var(--muted);margin-top:.6rem}
+.seal-hint.flash{color:#16a34a;font-weight:700}
+@media(max-width:900px){
+  .sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h2>YAMI</h2>
+  <p>Yellow Analytical Modernity Index</p>
+</div>
+
+<div class="app">
+<div class="main-col">
+  <div class="qtable" id="qtable"></div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="dcard">
+    <div class="method-field">
+      <label for="method-name">Method name</label>
+      <input class="method-input" id="method-name" value="METHOD A" maxlength="28" oninput="drawAll()"/>
+    </div>
+    <svg id="live-svg" class="live-flower" width="640" height="700" viewBox="0 0 640 700" xmlns="http://www.w3.org/2000/svg" onclick="saveSeal()"></svg>
+    <div class="seal-hint" id="seal-hint">Click the diagram to save or copy it</div>
+  </div>
+</div>
+</div><!-- /app -->
+
+<canvas id="dl-canvas" style="display:none"></canvas>
+
+<script>
+/* ═══════════════════════════════ DATA ════════════════════════════════
+   Source: YAMI criteria table.
+   10 criteria, each scored 3 (high) / 2 (moderate) / 1 (low modernity).
+   Raw range 10–30; the reported index is raw/30 × 100.
+════════════════════════════════════════════════════════════════════════ */
+const QS=[
+ {
+  "n": "1",
+  "name": "Human Intervention",
+  "q": "How many major analytical operations require manual human intervention?",
+  "icon": "person",
+  "short": [
+   "HUMAN",
+   "INTERVENTION"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "0–1 major operations require manual intervention. Example: Online SPE–LC-MS/MS where sample preparation, extraction, injection, analysis, data processing, and reporting are automated; the analyst mainly loads samples and initiates the sequence."
+   },
+   {
+    "lvl": 2,
+    "text": "2–3 major operations require manual intervention. Example: Manual SPE or DLLME followed by automated LC-MS/MS analysis and electronic data processing."
+   },
+   {
+    "lvl": 1,
+    "text": "≥4 major operations require manual intervention. Example: Conventional LLE–HPLC-UV involving manual extraction, phase separation, evaporation/reconstitution, injection, calculations, and reporting."
+   }
+  ]
+ },
+ {
+  "n": "2",
+  "name": "Intelligent Analytical Capability",
+  "q": "To what extent is artificial intelligence used to enhance analytical functions?",
+  "icon": "brain",
+  "short": [
+   "INTELLIGENT",
+   "ANALYTICAL",
+   "CAPABILITY"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "AI enables adaptive, predictive, or autonomous analytical functions. Example: AI predicts analytical outcomes, optimizes experimental conditions based on previous results, or detects previously unrecognized patterns in complex analytical data."
+   },
+   {
+    "lvl": 2,
+    "text": "AI is used for a defined analytical function. Example: AI-assisted classification of samples, identification of spectral/chromatographic patterns, or prediction of analyte concentrations."
+   },
+   {
+    "lvl": 1,
+    "text": "No AI-based analytical capability. Example: Conventional calibration models, predefined algorithms, statistical analysis, and rule-based data processing."
+   }
+  ]
+ },
+ {
+  "n": "3",
+  "name": "Digitalization",
+  "q": "To what extent are data capture, processing, storage, and reporting performed digitally?",
+  "icon": "chip",
+  "short": [
+   "DIGITALIZATION"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Fully digital and paperless workflow with automated data transfer, processing, electronic storage, and reporting. Example: Instrument-to-LIMS data transfer with electronic records and audit trails."
+   },
+   {
+    "lvl": 2,
+    "text": "Partially digital workflow with some manual data entry or documentation. Example: Electronic data acquisition followed by manual transfer of results to a spreadsheet."
+   },
+   {
+    "lvl": 1,
+    "text": "Predominantly manual or paper-based workflow. Example: Handwritten records and manual calculation and transcription of results."
+   }
+  ]
+ },
+ {
+  "n": "4",
+  "name": "Miniaturization",
+  "q": "To what extent can the analytical method be implemented using miniaturized or reduced-scale systems?",
+  "icon": "shrink",
+  "short": [
+   "MINIATURIZATION"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Fully miniaturized or micro-scale format. Example: Microfluidic or lab-on-chip analysis using microliter-scale samples and reagents."
+   },
+   {
+    "lvl": 2,
+    "text": "Partially miniaturized or compact format. Example: Microscale extraction coupled with a compact benchtop analyzer."
+   },
+   {
+    "lvl": 1,
+    "text": "Conventional full-scale laboratory format. Example: Standard-volume sample preparation coupled with conventional UHPLC-MS/MS."
+   }
+  ]
+ },
+ {
+  "n": "5",
+  "name": "Portability",
+  "q": "To what extent can the method be performed outside a centralized laboratory?",
+  "icon": "briefcase",
+  "short": [
+   "PORTABILITY"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Fully field-deployable and independently operable. Example: Battery-powered handheld Raman used directly at a sampling site."
+   },
+   {
+    "lvl": 2,
+    "text": "Transportable but dependent on external infrastructure. Example: Portable FTIR requiring mains electricity and a computer."
+   },
+   {
+    "lvl": 1,
+    "text": "Laboratory-dependent. Example: Conventional LC-MS/MS requiring centralized laboratory infrastructure and mains electricity."
+   }
+  ]
+ },
+ {
+  "n": "6",
+  "name": "Multiplexing",
+  "q": "How many analytes or analytical parameters can be measured simultaneously using the same analytical workflow?",
+  "icon": "share",
+  "short": [
+   "MULTIPLEXING"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "≥20 analytes/parameters measured simultaneously."
+   },
+   {
+    "lvl": 2,
+    "text": "6–19 analytes/parameters measured simultaneously."
+   },
+   {
+    "lvl": 1,
+    "text": "1–5 analytes/parameters measured simultaneously."
+   }
+  ]
+ },
+ {
+  "n": "7",
+  "name": "Sustainability",
+  "q": "To what extent does the method minimize hazardous chemicals, waste, energy, and resource consumption?",
+  "icon": "leaf",
+  "short": [
+   "SUSTAINABILITY"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Very low environmental and resource burden. Example: Solvent-free or micro-scale analysis using very small quantities of low-hazard reagents and generating minimal waste."
+   },
+   {
+    "lvl": 2,
+    "text": "Moderately reduced environmental burden. Example: Miniaturized extraction substantially reducing solvent consumption and waste but still requiring organic solvents."
+   },
+   {
+    "lvl": 1,
+    "text": "High environmental/resource burden. Example: Large-volume extraction using hazardous organic solvents with substantial waste generation."
+   }
+  ]
+ },
+ {
+  "n": "8",
+  "name": "Throughput",
+  "q": "How many samples can the method process per hour under routine operating conditions?",
+  "icon": "trend",
+  "short": [
+   "THROUGHPUT"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "&gt;50 samples/h"
+   },
+   {
+    "lvl": 2,
+    "text": "10–50 samples/h"
+   },
+   {
+    "lvl": 1,
+    "text": "&lt;10 samples/h"
+   }
+  ]
+ },
+ {
+  "n": "9",
+  "name": "Analytical Performance",
+  "q": "How does the analytical performance compare with current established methods or applicable performance requirements?",
+  "icon": "target",
+  "short": [
+   "ANALYTICAL",
+   "PERFORMANCE"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Superior analytical capability compared with current established methods or requirements. Example: Substantially lower detection limits with comparable or improved precision and accuracy in a complex matrix."
+   },
+   {
+    "lvl": 2,
+    "text": "Comparable analytical capability to current established methods or applicable requirements. Example: Sensitivity, accuracy, precision, and selectivity comparable to a validated reference method."
+   },
+   {
+    "lvl": 1,
+    "text": "Inferior analytical capability compared with current established methods or requirements. Example: Higher detection limits, poorer precision, narrower working range, or greater matrix interference."
+   }
+  ]
+ },
+ {
+  "n": "10",
+  "name": "Scalability",
+  "q": "To what extent can the analytical method be expanded from limited use to larger-scale or routine applications without major changes to the method?",
+  "icon": "globe",
+  "short": [
+   "SCALABILITY"
+  ],
+  "opts": [
+   {
+    "lvl": 3,
+    "text": "Highly scalable; can be readily expanded to larger sample numbers, laboratories, or routine applications with minimal modification while maintaining analytical performance. Example: An automated LC-MS/MS workflow that can be expanded from research-scale analysis to routine high-volume testing using additional instruments or automated sample-handling capacity."
+   },
+   {
+    "lvl": 2,
+    "text": "Partially scalable; expansion is possible but requires some method modification, additional resources, or reoptimization. Example: An HPLC method that can be transferred to routine analysis after adjustment of sample preparation, instrument capacity, or operating conditions."
+   },
+   {
+    "lvl": 1,
+    "text": "Poorly scalable; substantial redevelopment, specialized resources, or major changes are required for larger-scale or routine implementation. Example: A labor-intensive method requiring extensive manual preparation or specialized equipment that cannot be readily expanded for routine testing."
+   }
+  ]
+ }
+];
+
+/* ── TIER BANDS ───────────────────────────────────────────────────────
+   PLACEHOLDER — only "TRANSITIONAL" was given in the reference mockup
+   (at a score of 73). Adjust the cutoffs and names here; nothing else
+   in the file needs to change.
+──────────────────────────────────────────────────────────────────────*/
+const TIERS=[
+  {min:85,lbl:'ADVANCED'},
+  {min:70,lbl:'TRANSITIONAL'},
+  {min:55,lbl:'EMERGING'},
+  {min:0 ,lbl:'CONVENTIONAL'}
+];
+function tier(pct){ return TIERS.find(t=>pct>=t.min); }
+
+const MAXPTS=QS.length*3; // 30
+
+/* ═══════════════════════════════ STATE ═══════════════════════════════ */
+const ANS={}; // index -> {oi, lvl}
+
+/* ═══════════════════════════════ ICONS ═══════════════════════════════
+   Drawn on a 24×24 grid, navy stroke, scaled down into each petal.
+════════════════════════════════════════════════════════════════════════ */
+const S='stroke="#1e3a5f" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS={
+  /* Human Intervention — an operator at the bench */
+  person:`<circle cx="12" cy="6" r="3.2" ${S}/><path d="M5.5 20c0-3.6 2.9-6.4 6.5-6.4s6.5 2.8 6.5 6.4" ${S}/>`,
+  /* Intelligent Analytical Capability — a brain */
+  brain:`<path d="M11 4.2a3 3 0 00-5.3 1.9 2.9 2.9 0 00-1.4 5 3 3 0 001.9 4.6A3 3 0 0011 19.8z" ${S}/><path d="M13 4.2a3 3 0 015.3 1.9 2.9 2.9 0 011.4 5 3 3 0 01-1.9 4.6A3 3 0 0113 19.8z" ${S}/><path d="M12 4.2v15.6" ${S}/>`,
+  /* Digitalization — a processor chip */
+  chip:`<rect x="6.5" y="6.5" width="11" height="11" rx="1.6" ${S}/><rect x="10" y="10" width="4" height="4" rx="1" ${S}/><path d="M9.4 3.2v3.3M14.6 3.2v3.3M9.4 17.5v3.3M14.6 17.5v3.3M3.2 9.4h3.3M3.2 14.6h3.3M17.5 9.4h3.3M17.5 14.6h3.3" ${S}/>`,
+  /* Miniaturization — arrows drawing inward */
+  shrink:`<path d="M20.4 3.6l-6 6M14.4 4.6v5h5" ${S}/><path d="M3.6 20.4l6-6M9.6 19.4v-5h-5" ${S}/>`,
+  /* Portability — a carry case */
+  briefcase:`<rect x="2.8" y="7.4" width="18.4" height="12.4" rx="1.8" ${S}/><path d="M9 7.4V5.6a1.7 1.7 0 011.7-1.7h2.6A1.7 1.7 0 0115 5.6v1.8" ${S}/><path d="M9.4 19.8V7.4M14.6 19.8V7.4" ${S}/>`,
+  /* Multiplexing — one input branching to many */
+  share:`<circle cx="6" cy="12" r="2.6" ${S}/><circle cx="18" cy="5.8" r="2.6" ${S}/><circle cx="18" cy="18.2" r="2.6" ${S}/><path d="M8.3 10.8l7.4-3.8M8.3 13.2l7.4 3.8" ${S}/>`,
+  /* Sustainability — a leaf */
+  leaf:`<path d="M20 4C10.6 4 5 8.2 5 14.4A5.6 5.6 0 0010.6 20C17 20 20 13.6 20 4z" ${S}/><path d="M4.4 20c3-5.2 6.6-8.6 11-10.6" ${S}/>`,
+  /* Throughput — a rising trend arrow */
+  trend:`<path d="M3.4 17.4l5.4-5.6 3.6 3.6 7.6-8" ${S}/><path d="M14.6 7.4H20v5.4" ${S}/>`,
+  /* Analytical Performance — a bullseye */
+  target:`<circle cx="12" cy="12" r="8.6" ${S}/><circle cx="12" cy="12" r="4.9" ${S}/><circle cx="12" cy="12" r="1.5" fill="#1e3a5f" stroke="none"/>`,
+  /* Scalability — a network spreading out */
+  globe:`<circle cx="12" cy="12" r="8.6" ${S}/><path d="M12 3.4c-2.6 2.4-4 5.3-4 8.6s1.4 6.2 4 8.6c2.6-2.4 4-5.3 4-8.6s-1.4-6.2-4-8.6z" ${S}/><path d="M3.6 12h16.8" ${S}/>`
+};
+
+/* ═══════════════════════════════ RENDER QUESTIONS ════════════════════ */
+function renderAll(){
+  const el=document.getElementById('qtable');
+  let html='<div class="qghead">Modernity criteria</div>';
+  QS.forEach((q,i)=>{
+    html+=`
+      <div class="qrow">
+        <div class="qlabel">
+          <b>${q.n} - ${q.name}</b>
+          <span>${q.q}</span>
+        </div>
+        <div class="qanswer">
+          <div class="cdrop">
+            <button type="button" class="cdrop-btn" id="cdrop-btn-${i}" onclick="toggleDrop(${i})">
+              <span class="cdrop-btn-label" id="cdrop-label-${i}">Select...</span>
+              <span class="cdrop-caret">&#9662;</span>
+            </button>
+            <div class="cdrop-menu" id="cdrop-menu-${i}">
+              ${q.opts.map((o,oi)=>`<div class="cdrop-opt" onclick="pick(${i},${oi})"><span class="lvl lvl${o.lvl}">${o.lvl}</span><span>${stripDot(o.text)}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  });
+  html+=`<div class="qfoot">This application is for research purposes.</div>`;
+  html+=`<div class="qfoot">For any inquiries, please consult Prof. Heba Shaaban. <a href="mailto:Hsmohammed@iau.edu.sa">Hsmohammed@iau.edu.sa</a></div>`;
+  el.innerHTML=html;
+}
+renderAll();
+
+let openMenu=null;
+function toggleDrop(i){
+  const menu=document.getElementById('cdrop-menu-'+i);
+  const btn=document.getElementById('cdrop-btn-'+i);
+  if(openMenu&&openMenu!==menu){openMenu.classList.remove('open','drop-up');}
+  const willOpen=!menu.classList.contains('open');
+  menu.classList.toggle('open');
+  if(willOpen){
+    const rect=btn.getBoundingClientRect();
+    const spaceBelow=window.innerHeight-rect.bottom;
+    menu.classList.toggle('drop-up',spaceBelow<Math.min(300,menu.scrollHeight)+20);
+  }
+  openMenu=menu.classList.contains('open')?menu:null;
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.cdrop')&&openMenu){
+    openMenu.classList.remove('open','drop-up');
+    openMenu=null;
+  }
+});
+
+function stripDot(t){return t.replace(/\.\s*$/,'');}
+function snippet(t,words){
+  const w=t.split(' ');
+  return w.length<=words?t:w.slice(0,words).join(' ')+'…';
+}
+function pick(i,oi){
+  const o=QS[i].opts[oi];
+  ANS[i]={oi,lvl:o.lvl};
+  const label=document.getElementById('cdrop-label-'+i);
+  label.textContent=o.lvl+' — '+snippet(stripDot(o.text),6);
+  label.title=stripDot(o.text);
+  document.getElementById('cdrop-btn-'+i).classList.add('answered');
+  document.getElementById('cdrop-menu-'+i).classList.remove('open','drop-up');
+  openMenu=null;
+  drawAll();
+}
+
+function rawPts(){
+  let s=0; Object.values(ANS).forEach(v=>s+=v.lvl); return s;
+}
+function answeredCount(){return Object.keys(ANS).length;}
+function indexScore(){
+  // Reported out of 100 across the full 10-criterion scale.
+  return Math.round(rawPts()/MAXPTS*100);
+}
+
+/* ═══════════════════════════════ FLOWER GEOMETRY ═════════════════════
+   Ten petals at 36° intervals. Each petal is a five-point outline
+   (two base corners, two shoulder corners, one outer tip) with rounded
+   joins, shaded by ITS OWN score: level 3 dark gold, 2 mid, 1 light,
+   unanswered a pale neutral.
+════════════════════════════════════════════════════════════════════════ */
+const CX=320, CY=400;
+const R_BASE=112, R_SHOULDER=178, R_TIP=246;
+const HALF=17.2;          // degrees; leaves a hairline gap between petals
+const R_DISC=132;         // white centre disc
+const R_TEXT=182;         // where each petal's text block sits
+
+const SHADE={
+  3:{a:'#e8c24a',b:'#b8860b'},
+  2:{a:'#f4e2a4',b:'#dcbf62'},
+  1:{a:'#fdf6e2',b:'#efdfae'},
+  0:{a:'#f7f5f0',b:'#e9e6de'}
+};
+
+function polar(r,deg){
+  const a=(deg-90)*Math.PI/180;
+  return {x:CX+r*Math.cos(a), y:CY+r*Math.sin(a)};
+}
+/* Rounded polygon: walk the vertices, cutting each corner with a quadratic. */
+function roundedPoly(pts,r){
+  let d='';
+  const n=pts.length;
+  for(let i=0;i<n;i++){
+    const prev=pts[(i-1+n)%n], cur=pts[i], next=pts[(i+1)%n];
+    const v1={x:cur.x-prev.x,y:cur.y-prev.y}, v2={x:next.x-cur.x,y:next.y-cur.y};
+    const l1=Math.hypot(v1.x,v1.y)||1, l2=Math.hypot(v2.x,v2.y)||1;
+    const rr=Math.min(r,l1/2,l2/2);
+    const p1={x:cur.x-v1.x/l1*rr, y:cur.y-v1.y/l1*rr};
+    const p2={x:cur.x+v2.x/l2*rr, y:cur.y+v2.y/l2*rr};
+    d+=(i===0?`M${p1.x.toFixed(2)},${p1.y.toFixed(2)}`:`L${p1.x.toFixed(2)},${p1.y.toFixed(2)}`);
+    d+=`Q${cur.x.toFixed(2)},${cur.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
+  }
+  return d+'Z';
+}
+function petalPath(mid){
+  const pts=[
+    polar(R_BASE, mid-HALF),
+    polar(R_SHOULDER, mid-HALF),
+    polar(R_TIP, mid),
+    polar(R_SHOULDER, mid+HALF),
+    polar(R_BASE, mid+HALF)
+  ];
+  return roundedPoly(pts,9);
+}
+
+/* ═══════════════════════════════ DRAW ════════════════════════════════ */
+function drawFlower(){
+  const svg=document.getElementById('live-svg');
+  const method=(document.getElementById('method-name').value||'').trim();
+  const pct=indexScore();
+  const t=tier(pct);
+  const started=answeredCount()>0;
+
+  let defs='';
+  [0,1,2,3].forEach(k=>{
+    defs+=`<linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${SHADE[k].a}"/>
+      <stop offset="100%" stop-color="${SHADE[k].b}"/>
+    </linearGradient>`;
+  });
+
+  let h=`<defs>${defs}</defs>`;
+  h+=`<rect width="640" height="700" fill="#fdfcf9"/>`;
+
+  /* method name */
+  if(method){
+    h+=`<text x="${CX}" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="26"
+        font-weight="600" letter-spacing="6" fill="#8b8577">${escapeXml(method)}</text>`;
+  }
+
+  /* petals */
+  QS.forEach((q,i)=>{
+    const mid=i*36;                    // criterion 1 at the top, clockwise
+    const lvl=ANS[i]?ANS[i].lvl:0;
+    h+=`<path d="${petalPath(mid)}" fill="url(#g${lvl})" stroke="#ffffff" stroke-width="1.2"/>`;
+  });
+
+  /* petal text blocks — number, icon, label stacked vertically on screen */
+  QS.forEach((q,i)=>{
+    const mid=i*36;
+    const p=polar(R_TEXT,mid);
+    const lines=q.short;
+    const labelTop=p.y+10;
+    h+=`<text x="${p.x.toFixed(1)}" y="${(p.y-30).toFixed(1)}" text-anchor="middle"
+        font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="1"
+        fill="#8a7742">${String(i+1).padStart(2,'0')}</text>`;
+    h+=`<g transform="translate(${(p.x-9).toFixed(1)},${(p.y-24).toFixed(1)}) scale(0.75)">${ICONS[q.icon]}</g>`;
+    lines.forEach((ln,li)=>{
+      h+=`<text x="${p.x.toFixed(1)}" y="${(labelTop+li*10).toFixed(1)}" text-anchor="middle"
+          font-family="Inter,sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.9"
+          fill="#1e3a5f">${ln}</text>`;
+    });
+  });
+
+  /* centre disc */
+  h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.6"/>`;
+  h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC-7}" fill="none" stroke="#e6d9ab" stroke-width="0.9"/>`;
+
+  h+=`<text x="${CX}" y="${CY-46}" text-anchor="middle" font-family="'Playfair Display',Georgia,serif"
+      font-size="46" font-weight="700" letter-spacing="3" fill="#1e3a5f">YAMI</text>`;
+  h+=`<text x="${CX}" y="${CY-24}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"
+      font-weight="600" letter-spacing="2.2" fill="#5a6b85">YELLOW ANALYTICAL</text>`;
+  h+=`<text x="${CX}" y="${CY-12}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"
+      font-weight="600" letter-spacing="2.2" fill="#5a6b85">MODERNITY INDEX</text>`;
+
+  /* divider: line — dot — line */
+  h+=`<line x1="${CX-42}" y1="${CY-1}" x2="${CX-8}" y2="${CY-1}" stroke="#d9c98a" stroke-width="1.1"/>`;
+  h+=`<circle cx="${CX}" cy="${CY-1}" r="2.4" fill="#c9a227"/>`;
+  h+=`<line x1="${CX+8}" y1="${CY-1}" x2="${CX+42}" y2="${CY-1}" stroke="#d9c98a" stroke-width="1.1"/>`;
+
+  h+=`<text x="${CX}" y="${CY+48}" text-anchor="middle" font-family="Inter,sans-serif" font-size="54"
+      font-weight="800" fill="${started?'#c9a227':'#d8d3c6'}">${started?pct:'—'}</text>`;
+  h+=`<text x="${CX}" y="${CY+64}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10"
+      font-weight="500" letter-spacing="1" fill="#8a8578">out of 100</text>`;
+
+  /* tier pill */
+  const pill=started?t.lbl:'INCOMPLETE';
+  const pw=Math.max(96, pill.length*8.2+26);
+  h+=`<rect x="${CX-pw/2}" y="${CY+76}" width="${pw}" height="21" rx="10.5"
+      fill="#f3f0e6" stroke="#e0d7bb" stroke-width="1"/>`;
+  h+=`<text x="${CX}" y="${CY+90.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.4"
+      font-weight="700" letter-spacing="1.6" fill="#8a7742">${pill}</text>`;
+
+  /* progress note under the flower */
+  h+=`<text x="${CX}" y="678" text-anchor="middle" font-family="Inter,sans-serif" font-size="10"
+      font-weight="500" letter-spacing=".6" fill="#a9a396">${answeredCount()} of ${QS.length} criteria scored &#183; raw ${rawPts()}/${MAXPTS}</text>`;
+
+  svg.innerHTML=h;
+}
+function escapeXml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function drawAll(){drawFlower();}
+
+/* ═══════════════════════════════ SAVE / COPY ═════════════════════════
+   Click the diagram to get a PNG: downloads it, and copies it to the
+   clipboard too when the browser supports image clipboard writes.
+════════════════════════════════════════════════════════════════════════ */
+function saveSeal(){
+  const svg=document.getElementById('live-svg');
+  const canvas=document.getElementById('dl-canvas');
+  const SCALE=3; // render well above screen size so the saved PNG stays crisp
+  const W=640*SCALE,H=700*SCALE;
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fdfcf9';ctx.fillRect(0,0,W,H);
+
+  const clone=svg.cloneNode(true);
+  const xmls=new XMLSerializer().serializeToString(clone);
+  const blob=new Blob([xmls],{type:'image/svg+xml'});
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=function(){
+    ctx.drawImage(img,0,0,W,H);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(pngBlob=>{
+      const name=(document.getElementById('method-name').value||'YAMI').trim().replace(/[^\w-]+/g,'_');
+      const a=document.createElement('a');
+      a.download='YAMI_'+(name||'result')+'.png';
+      a.href=URL.createObjectURL(pngBlob);
+      a.click();
+      URL.revokeObjectURL(a.href);
+      if(navigator.clipboard&&window.ClipboardItem){
+        navigator.clipboard.write([new ClipboardItem({'image/png':pngBlob})]).catch(()=>{});
+      }
+      const hint=document.getElementById('seal-hint');
+      hint.textContent='Saved (and copied, if supported) \u2713';
+      hint.classList.add('flash');
+      setTimeout(()=>{
+        hint.textContent='Click the diagram to save or copy it';
+        hint.classList.remove('flash');
+      },2200);
+    },'image/png');
+  };
+  img.src=url;
+}
+
+/* INIT */
+drawAll();
+</script>
+</body>
+</html>
