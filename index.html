@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>YAMI — Yellow Analytical Modernity Index</title>
+<title>IMOGI — Innovative Method Orange Gradient Index</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --ink:#0f172a; --navy:#1e3a5f; --muted:#64748b; --border:#e2e8f0;
   --bg:#f1f5f9; --white:#fff; --radius:14px;
-  --gold:#c9a227;
+  --orange:#c25e12;
   --shadow:0 2px 14px rgba(0,0,0,.07);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -43,7 +43,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
   font-size:.81rem;line-height:1.4}
 .qlabel b{font-weight:700;color:var(--navy)}
 .qlabel span{color:var(--muted);font-weight:500;margin-top:.15rem}
-.qanswer{flex:0 0 340px;max-width:340px;padding:.5rem .8rem;display:flex;align-items:center;
+.qanswer{flex:0 0 300px;max-width:300px;padding:.5rem .8rem;display:flex;align-items:center;
   border-left:1px solid var(--border);background:#fafbfc}
 
 /* Custom dropdown — a native <select> can't line-clamp its options, so
@@ -55,16 +55,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 .cdrop-btn-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;text-align:left}
 .cdrop-caret{color:var(--muted);flex-shrink:0}
 .cdrop-btn:focus{outline:none;border-color:#94a3b8}
-.cdrop-btn.answered{border-color:var(--gold)}
+.cdrop-btn.answered{border-color:var(--orange)}
 .cdrop-menu{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--white);
   border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.14);z-index:20;
   max-height:min(360px,65vh);overflow-y:auto}
 .cdrop-menu.open{display:block}
 .cdrop-menu.drop-up{top:auto;bottom:calc(100% + 4px)}
 .cdrop-opt{padding:.5rem .65rem;font-size:.72rem;line-height:1.4;color:var(--ink);cursor:pointer;
-  border-bottom:1px solid var(--border);display:flex;gap:.5rem}
+  border-bottom:1px solid var(--border)}
 .cdrop-opt:last-child{border-bottom:none}
-.cdrop-opt:hover{background:#fffbeb}
+.cdrop-opt:hover{background:#fff5ec}
+
 @media(max-width:640px){
   .qrow{flex-direction:column}
   .qlabel,.qanswer{flex:1 1 auto;max-width:none}
@@ -74,10 +75,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 /* SIDEBAR */
 .sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:16px}
 .dcard{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;text-align:center}
-.live-flower{width:100%;height:auto;max-width:632px;display:block;margin:0 auto;cursor:pointer}
+.live-rings{width:100%;height:auto;max-width:600px;display:block;margin:0 auto;cursor:pointer}
 .seal-hint{font-size:.72rem;color:var(--muted);margin-top:.6rem}
 .seal-hint.flash{color:#16a34a;font-weight:700}
-@media(max-width:900px){
+
+@media(max-width:1100px){
   .sidebar{position:static}
 }
 </style>
@@ -85,8 +87,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 <body>
 
 <div class="hero">
-  <h2>YAMI</h2>
-  <p>Yellow Analytical Modernity Index</p>
+  <h2>IMOGI</h2>
+  <p>Innovative Method Orange Gradient Index</p>
 </div>
 
 <div class="app">
@@ -97,7 +99,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 <!-- SIDEBAR -->
 <div class="sidebar">
   <div class="dcard">
-    <svg id="live-svg" class="live-flower" width="680" height="672" viewBox="0 0 680 672" xmlns="http://www.w3.org/2000/svg" onclick="saveSeal()"></svg>
+    <svg id="live-svg" class="live-rings" width="640" height="640" viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" onclick="saveSeal()"></svg>
     <div class="seal-hint" id="seal-hint">Click the diagram to save or copy it</div>
   </div>
 </div>
@@ -107,295 +109,218 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 
 <script>
 /* ═══════════════════════════════ DATA ════════════════════════════════
-   Source: YAMI criteria table.
-   10 criteria, each scored 3 (high) / 2 (moderate) / 1 (low modernity).
-   Raw range 10–30; the reported index is raw/30 × 100.
+   Source: IMOGI criteria workbook.
+   10 criteria, each scored 2 (full) / 1 (partial) / 0 (none).
+   Raw range 0–20; the reported index is raw/20 × 100.
 ════════════════════════════════════════════════════════════════════════ */
 const QS=[
  {
-  "n": "1",
-  "name": "Human Intervention",
-  "q": "How many major analytical operations require manual human intervention?",
-  "icon": "person",
-  "short": [
-   "HUMAN",
-   "INTERVENTION"
-  ],
+  "n": 1,
+  "name": "Automation",
+  "q": "To what extent is the analytical process automated, including sample preparation, instrumental analysis, and data processing?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "0–1 major operations require manual intervention. Example: Online SPE–LC-MS/MS where sample preparation, extraction, injection, analysis, data processing, and reporting are automated; the analyst mainly loads samples and initiates the sequence."
-   },
-   {
     "lvl": 2,
-    "text": "2–3 major operations require manual intervention. Example: Manual SPE or DLLME followed by automated LC-MS/MS analysis and electronic data processing."
+    "text": "Fully automated workflow with minimal human intervention (e.g. robotic systems, online analyses etc.)"
    },
    {
     "lvl": 1,
-    "text": "≥4 major operations require manual intervention. Example: Conventional LLE–HPLC-UV involving manual extraction, phase separation, evaporation/reconstitution, injection, calculations, and reporting."
+    "text": "Partially automated (some manual steps remain)"
+   },
+   {
+    "lvl": 0,
+    "text": "Entirely manual (e.g. classical liquid-liquid extraction, manual SPE)"
    }
   ]
  },
  {
-  "n": "2",
-  "name": "Intelligent Analytical Capability",
-  "q": "To what extent is artificial intelligence used to enhance analytical functions?",
-  "icon": "brain",
-  "short": [
-   "INTELLIGENT",
-   "ANALYTICAL"
-  ],
-  "opts": [
-   {
-    "lvl": 3,
-    "text": "AI enables adaptive, predictive, or autonomous analytical functions. Example: AI predicts analytical outcomes, optimizes experimental conditions based on previous results, or detects previously unrecognized patterns in complex analytical data."
-   },
-   {
-    "lvl": 2,
-    "text": "AI is used for a defined analytical function. Example: AI-assisted classification of samples, identification of spectral/chromatographic patterns, or prediction of analyte concentrations."
-   },
-   {
-    "lvl": 1,
-    "text": "No AI-based analytical capability. Example: Conventional calibration models, predefined algorithms, statistical analysis, and rule-based data processing."
-   }
-  ]
- },
- {
-  "n": "3",
-  "name": "Digitalization",
-  "q": "To what extent are data capture, processing, storage, and reporting performed digitally?",
-  "icon": "chip",
-  "short": [
-   "DIGITALIZATION"
-  ],
-  "opts": [
-   {
-    "lvl": 3,
-    "text": "Fully digital and paperless workflow with automated data transfer, processing, electronic storage, and reporting. Example: Instrument-to-LIMS data transfer with electronic records and audit trails."
-   },
-   {
-    "lvl": 2,
-    "text": "Partially digital workflow with some manual data entry or documentation. Example: Electronic data acquisition followed by manual transfer of results to a spreadsheet."
-   },
-   {
-    "lvl": 1,
-    "text": "Predominantly manual or paper-based workflow. Example: Handwritten records and manual calculation and transcription of results."
-   }
-  ]
- },
- {
-  "n": "4",
+  "n": 2,
   "name": "Miniaturization",
-  "q": "To what extent can the analytical method be implemented using miniaturized or reduced-scale systems?",
-  "icon": "shrink",
-  "short": [
-   "MINIATURIZATION"
-  ],
+  "q": "To what extent is the analytical system miniaturized or based on micro-scale or nano-scale technology?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "Fully miniaturized or micro-scale format. Example: Microfluidic or lab-on-chip analysis using microliter-scale samples and reagents."
-   },
-   {
     "lvl": 2,
-    "text": "Partially miniaturized or compact format. Example: Microscale extraction coupled with a compact benchtop analyzer."
+    "text": "Fully miniaturized, uses lab-on-a-chip, sensors, microfluidics, or portable miniaturized system"
    },
    {
     "lvl": 1,
-    "text": "Conventional full-scale laboratory format. Example: Standard-volume sample preparation coupled with conventional UHPLC-MS/MS."
+    "text": "Partially miniaturized, e.g. SPME, MEPS, DLLME for sample preparation, and/or compact or benchtop instruments e.g., compact GC or benchtop mass spectrometers etc."
+   },
+   {
+    "lvl": 0,
+    "text": "Conventional large-scale system"
    }
   ]
  },
  {
-  "n": "5",
-  "name": "Portability",
-  "q": "To what extent can the method be performed outside a centralized laboratory?",
-  "icon": "briefcase",
-  "short": [
-   "PORTABILITY"
-  ],
+  "n": 3,
+  "name": "Remote & Cloud Control",
+  "q": "To what extent can the method be operated, monitored, and analysed remotely or via cloud connectivity?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "Fully field-deployable and independently operable. Example: Battery-powered handheld Raman used directly at a sampling site."
-   },
-   {
     "lvl": 2,
-    "text": "Transportable but dependent on external infrastructure. Example: Portable FTIR requiring mains electricity and a computer."
+    "text": "Fully remote or cloud-controllable; users can operate, monitor, and analyze data from any location in real time."
    },
    {
     "lvl": 1,
-    "text": "Laboratory-dependent. Example: Conventional LC-MS/MS requiring centralized laboratory infrastructure and mains electricity."
+    "text": "Limited remote access or partial features; some data or control functions are available remotely, but key operations require on-site intervention (e.g., semi-automated GC system with web monitoring)."
+   },
+   {
+    "lvl": 0,
+    "text": "On-site manual operation only; no digital or network connectivity for remote control or monitoring (e.g. Standalone spectrophotometer or manual titration system without internet or wireless capability)"
    }
   ]
  },
  {
-  "n": "6",
-  "name": "Multiplexing",
-  "q": "How many analytes or analytical parameters can be measured simultaneously using the same analytical workflow?",
-  "icon": "share",
-  "short": [
-   "MULTIPLEXING"
-  ],
+  "n": 4,
+  "name": "Digital Tools & AI",
+  "q": "To what extent does the method utilize advanced digital tools, data analytics, or artificial intelligence (AI/ML) for analysis, optimization, or interpretation?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "≥20 analytes/parameters measured simultaneously."
-   },
-   {
     "lvl": 2,
-    "text": "6–19 analytes/parameters measured simultaneously."
+    "text": "Fully integrates AI, ML, or advanced digital analytics for prediction, optimization, data interpretation, or automated decision-making. Examples: AI-assisted modeling, predictive algorithms, big data analytics, blockchain-enabled traceability, or software with adaptive learning."
    },
    {
     "lvl": 1,
-    "text": "1–5 analytes/parameters measured simultaneously."
+    "text": "Uses digital or computational tools in a modified, enhanced, or extended way for limited tasks such as calibration, trend detection, or data visualization. Examples: using chemometric models or improved statistical software."
+   },
+   {
+    "lvl": 0,
+    "text": "Uses standard or routine data processing or software without digital enhancement. Conventional tools applied in a typical manner (e.g., basic Excel statistics or manual data handling)."
    }
   ]
  },
  {
-  "n": "7",
-  "name": "Sustainability",
-  "q": "To what extent does the method minimize hazardous chemicals, waste, energy, and resource consumption?",
-  "icon": "leaf",
-  "short": [
-   "SUSTAINABILITY"
-  ],
+  "n": 5,
+  "name": "Adaptability & Scalability",
+  "q": "How adaptable or scalable is the method for future AI, automation integration or application to new analytes or matrices?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "Very low environmental and resource burden. Example: Solvent-free or micro-scale analysis using very small quantities of low-hazard reagents and generating minimal waste."
-   },
-   {
     "lvl": 2,
-    "text": "Moderately reduced environmental burden. Example: Miniaturized extraction substantially reducing solvent consumption and waste but still requiring organic solvents."
+    "text": "Designed for easy upgrade and integration (e.g. modular microfluidic device with API-ready control system)"
    },
    {
     "lvl": 1,
-    "text": "High environmental/resource burden. Example: Large-volume extraction using hazardous organic solvents with substantial waste generation."
+    "text": "Adaptable with some modifications (e.g. analytical platform with partial scripting or remote access capability)"
+   },
+   {
+    "lvl": 0,
+    "text": "Not adaptable, requires redesign (e.g. manual titration setup with no electronic interface)"
    }
   ]
  },
  {
-  "n": "8",
-  "name": "Throughput",
-  "q": "How many samples can the method process per hour under routine operating conditions?",
-  "icon": "trend",
-  "short": [
-   "THROUGHPUT"
-  ],
+  "n": 6,
+  "name": "Novel Concept",
+  "q": "To what extent does the method introduce a novel concept, principle, or mechanism?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "&gt;50 samples/h"
-   },
-   {
     "lvl": 2,
-    "text": "10–50 samples/h"
+    "text": "Entirely new approach, principle, technology, or theoretical framework; investigates previously unexplored analytes or matrices; investigates previously unexplored analytes or matrices"
    },
    {
     "lvl": 1,
-    "text": "&lt;10 samples/h"
+    "text": "Modifies an existing method in a meaningful way; extends method to new contexts (e.g., improved microfluidic assay for better throughput, modified SPE sorbent)."
+   },
+   {
+    "lvl": 0,
+    "text": "Routine normal application; applies an established method without significant change (e.g., standard ELISA)."
    }
   ]
  },
  {
-  "n": "9",
-  "name": "Analytical Performance",
-  "q": "How does the analytical performance compare with current established methods or applicable performance requirements?",
-  "icon": "target",
-  "short": [
-   "ANALYTICAL",
-   "PERFORMANCE"
-  ],
+  "n": 7,
+  "name": "Novel Reagents & Materials",
+  "q": "To what extent does the method utilize novel reagents, materials, or probes?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "Superior analytical capability compared with current established methods or requirements. Example: Substantially lower detection limits with comparable or improved precision and accuracy in a complex matrix."
-   },
-   {
     "lvl": 2,
-    "text": "Comparable analytical capability to current established methods or applicable requirements. Example: Sensitivity, accuracy, precision, and selectivity comparable to a validated reference method."
+    "text": "Uses completely new reagents, nanomaterials, or selective probes (e.g., graphene, nanostructures, NADES, carbon dots, MIPs, etc."
    },
    {
     "lvl": 1,
-    "text": "Inferior analytical capability compared with current established methods or requirements. Example: Higher detection limits, poorer precision, narrower working range, or greater matrix interference."
+    "text": "Adapts known reagents or materials in a slightly innovative way (e.g., modified SPE sorbent)."
+   },
+   {
+    "lvl": 0,
+    "text": "Uses conventional materials or reagents (e.g. standard antibodies or common solvents like methanol, acetonitrile, etc.)"
    }
   ]
  },
  {
-  "n": "10",
-  "name": "Scalability",
-  "q": "To what extent can the analytical method be expanded from limited use to larger-scale or routine applications without major changes to the method?",
-  "icon": "globe",
-  "short": [
-   "SCALABILITY"
-  ],
+  "n": 8,
+  "name": "Performance Gain",
+  "q": "To what extent does the method improve efficiency, throughput, or overall performance compared to existing methods?",
   "opts": [
    {
-    "lvl": 3,
-    "text": "Highly scalable; can be readily expanded to larger sample numbers, laboratories, or routine applications with minimal modification while maintaining analytical performance. Example: An automated LC-MS/MS workflow that can be expanded from research-scale analysis to routine high-volume testing using additional instruments or automated sample-handling capacity."
-   },
-   {
     "lvl": 2,
-    "text": "Partially scalable; expansion is possible but requires some method modification, additional resources, or reoptimization. Example: An HPLC method that can be transferred to routine analysis after adjustment of sample preparation, instrument capacity, or operating conditions."
+    "text": "Substantially faster, more reproducible and higher throughput than conventional methods"
    },
    {
     "lvl": 1,
-    "text": "Poorly scalable; substantial redevelopment, specialized resources, or major changes are required for larger-scale or routine implementation. Example: A labor-intensive method requiring extensive manual preparation or specialized equipment that cannot be readily expanded for routine testing."
+    "text": "Moderate improvement in speed/ reproducibility, or throughput"
+   },
+   {
+    "lvl": 0,
+    "text": "Comparable or worse performance/no significant gains"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "name": "Interdisciplinarity",
+  "q": "To what extent does the method integrate knowledge from multiple scientific fields or foster interdisciplinary collaboration?",
+  "opts": [
+   {
+    "lvl": 2,
+    "text": "Fully integrates two or more fields to create new capabilities or innovative approaches leading to genuine cross-field advancement. (e.g.,  Chemistry + Microfluidics → lab-on-a-chip systems; Biology + Materials Science → biosensors using nanomaterials; Analytical Chemistry + AI → predictive or adaptive data analysis)"
+   },
+   {
+    "lvl": 1,
+    "text": "Uses a second field to support or enhance the method, but core analysis remains conventional (e.g.,  incorporating chemometrics to improve chromatographic interpretation; using engineering expertise for automated sampling)"
+   },
+   {
+    "lvl": 0,
+    "text": "Stays within a single field with no meaningful integration (e.g., routine GC/HPLC, standard extraction procedure)"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "name": "Green & White Chemistry",
+  "q": "To what extent does the analytical method consider the principles of green and white analytical chemistry and incorporate recognized evaluation metrics or indexes (e.g. AGREE, AGREEprep, MoGAPI, BAGI, RAPI)?",
+  "opts": [
+   {
+    "lvl": 2,
+    "text": "Method applies all relevant green and white chemistry principles; systematically uses metrics/indexes (AGREE, AGREEprep, MoGAPI, BAGI, RAPI) to assess performance"
+   },
+   {
+    "lvl": 1,
+    "text": "Method applies few principles; metrics/indexes may be used inconsistently (only 1 0r 2)."
+   },
+   {
+    "lvl": 0,
+    "text": "Method does not apply any green or white chemistry principle; metrics/indexes not used."
    }
   ]
  }
 ];
 
-/* ── TIER BANDS ───────────────────────────────────────────────────────
-   PLACEHOLDER — only "TRANSITIONAL" was given in the reference mockup
-   (at a score of 73). Adjust the cutoffs and names here; nothing else
-   in the file needs to change.
-──────────────────────────────────────────────────────────────────────*/
-const TIERS=[
-  {min:85,lbl:'ADVANCED'},
-  {min:70,lbl:'TRANSITIONAL'},
-  {min:55,lbl:'EMERGING'},
-  {min:0 ,lbl:'CONVENTIONAL'}
-];
-function tier(pct){ return TIERS.find(t=>pct>=t.min); }
-
-const MAXPTS=QS.length*3; // 30
+const MAXPTS=QS.length*2; // 20
 
 /* ═══════════════════════════════ STATE ═══════════════════════════════ */
 const ANS={}; // index -> {oi, lvl}
 
-/* ═══════════════════════════════ ICONS ═══════════════════════════════
-   Drawn on a 24×24 grid, navy stroke, scaled down into each petal.
-════════════════════════════════════════════════════════════════════════ */
-const S='stroke="#1e3a5f" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-const ICONS={
-  /* Human Intervention — an operator at the bench */
-  person:`<circle cx="12" cy="6" r="3.2" ${S}/><path d="M5.5 20c0-3.6 2.9-6.4 6.5-6.4s6.5 2.8 6.5 6.4" ${S}/>`,
-  /* Intelligent Analytical Capability — a brain */
-  brain:`<path d="M11 4.2a3 3 0 00-5.3 1.9 2.9 2.9 0 00-1.4 5 3 3 0 001.9 4.6A3 3 0 0011 19.8z" ${S}/><path d="M13 4.2a3 3 0 015.3 1.9 2.9 2.9 0 011.4 5 3 3 0 01-1.9 4.6A3 3 0 0113 19.8z" ${S}/><path d="M12 4.2v15.6" ${S}/>`,
-  /* Digitalization — a processor chip */
-  chip:`<rect x="6.5" y="6.5" width="11" height="11" rx="1.6" ${S}/><rect x="10" y="10" width="4" height="4" rx="1" ${S}/><path d="M9.4 3.2v3.3M14.6 3.2v3.3M9.4 17.5v3.3M14.6 17.5v3.3M3.2 9.4h3.3M3.2 14.6h3.3M17.5 9.4h3.3M17.5 14.6h3.3" ${S}/>`,
-  /* Miniaturization — arrows drawing inward */
-  shrink:`<path d="M20.4 3.6l-6 6M14.4 4.6v5h5" ${S}/><path d="M3.6 20.4l6-6M9.6 19.4v-5h-5" ${S}/>`,
-  /* Portability — a carry case */
-  briefcase:`<rect x="2.8" y="7.4" width="18.4" height="12.4" rx="1.8" ${S}/><path d="M9 7.4V5.6a1.7 1.7 0 011.7-1.7h2.6A1.7 1.7 0 0115 5.6v1.8" ${S}/><path d="M9.4 19.8V7.4M14.6 19.8V7.4" ${S}/>`,
-  /* Multiplexing — one input branching to many */
-  share:`<circle cx="6" cy="12" r="2.6" ${S}/><circle cx="18" cy="5.8" r="2.6" ${S}/><circle cx="18" cy="18.2" r="2.6" ${S}/><path d="M8.3 10.8l7.4-3.8M8.3 13.2l7.4 3.8" ${S}/>`,
-  /* Sustainability — a leaf */
-  leaf:`<path d="M20 4C10.6 4 5 8.2 5 14.4A5.6 5.6 0 0010.6 20C17 20 20 13.6 20 4z" ${S}/><path d="M4.4 20c3-5.2 6.6-8.6 11-10.6" ${S}/>`,
-  /* Throughput — a rising trend arrow */
-  trend:`<path d="M3.4 17.4l5.4-5.6 3.6 3.6 7.6-8" ${S}/><path d="M14.6 7.4H20v5.4" ${S}/>`,
-  /* Analytical Performance — a bullseye */
-  target:`<circle cx="12" cy="12" r="8.6" ${S}/><circle cx="12" cy="12" r="4.9" ${S}/><circle cx="12" cy="12" r="1.5" fill="#1e3a5f" stroke="none"/>`,
-  /* Scalability — a network spreading out */
-  globe:`<circle cx="12" cy="12" r="8.6" ${S}/><path d="M12 3.4c-2.6 2.4-4 5.3-4 8.6s1.4 6.2 4 8.6c2.6-2.4 4-5.3 4-8.6s-1.4-6.2-4-8.6z" ${S}/><path d="M3.6 12h16.8" ${S}/>`
-};
-
 /* ═══════════════════════════════ RENDER QUESTIONS ════════════════════ */
+function stripDot(t){return t.replace(/\.\s*$/,'');}
+function snippet(t,words){
+  const w=t.split(' ');
+  return w.length<=words?t:w.slice(0,words).join(' ')+'…';
+}
+
 function renderAll(){
   const el=document.getElementById('qtable');
-  let html='<div class="qghead">Modernity criteria</div>';
+  let html='<div class="qghead">Innovation criteria</div>';
   QS.forEach((q,i)=>{
     html+=`
       <div class="qrow">
@@ -410,7 +335,7 @@ function renderAll(){
               <span class="cdrop-caret">&#9662;</span>
             </button>
             <div class="cdrop-menu" id="cdrop-menu-${i}">
-              ${q.opts.map((o,oi)=>`<div class="cdrop-opt" onclick="pick(${i},${oi})"><span>${stripDot(o.text)}</span></div>`).join('')}
+              ${q.opts.map((o,oi)=>`<div class="cdrop-opt" onclick="pick(${i},${oi})">${stripDot(o.text)}</div>`).join('')}
             </div>
           </div>
         </div>
@@ -443,11 +368,6 @@ document.addEventListener('click',e=>{
   }
 });
 
-function stripDot(t){return t.replace(/\.\s*$/,'');}
-function snippet(t,words){
-  const w=t.split(' ');
-  return w.length<=words?t:w.slice(0,words).join(' ')+'…';
-}
 function pick(i,oi){
   const o=QS[i].opts[oi];
   ANS[i]={oi,lvl:o.lvl};
@@ -464,239 +384,69 @@ function rawPts(){
   let s=0; Object.values(ANS).forEach(v=>s+=v.lvl); return s;
 }
 function answeredCount(){return Object.keys(ANS).length;}
-function indexScore(){
-  // Reported out of 100 across the full 10-criterion scale.
-  return Math.round(rawPts()/MAXPTS*100);
-}
+function indexScore(){ return Math.round(rawPts()/MAXPTS*100); }
 
-/* ═══════════════════════════════ FLOWER GEOMETRY ═════════════════════
-   Ten petals at 36° intervals. Each petal is a five-point outline
-   (two base corners, two shoulder corners, one outer tip) with rounded
-   joins, shaded by ITS OWN score: level 3 dark gold, 2 mid, 1 light,
-   unanswered a pale neutral.
+/* ═══════════════════════════════ RING GEOMETRY ═══════════════════════
+   Ten concentric bands, criterion 1 innermost. Each band is shaded by
+   its own score: deep orange for 2, mid for 1, pale for 0, and a neutral
+   tint while the criterion is still unanswered.
 ════════════════════════════════════════════════════════════════════════ */
-const CX=340, CY=336;
-const R_BASE=112, R_SHOULDER=212, R_TIP=300;
-const HALF=17.5;          // degrees; leaves a hairline gap between petals
-const R_DISC=120;         // white centre disc
-const R_TEXT=216;         // nominal radius for each petal's text block
+const CX=320, CY=320;
+const R_CORE=98;    // white centre disc holding the score
+const R_OUTER=300;  // outer edge of the last ring
+const GAP=3;        // white separation between bands
+const BAND=(R_OUTER-R_CORE)/QS.length;
 
 const SHADE={
-  3:{a:'#e8c24a',b:'#b8860b'},
-  2:{a:'#f4e2a4',b:'#dcbf62'},
-  1:{a:'#fdf6e2',b:'#efdfae'},
-  0:{a:'#f7f5f0',b:'#e9e6de'}
+  2:{a:'#e07b2a',b:'#b8530c'},
+  1:{a:'#f3c191',b:'#e29a5c'},
+  0:{a:'#fdf1e6',b:'#f7e2cd'},
+  '-':{a:'#f5f3ef',b:'#eae7e1'}
 };
 
-function polar(r,deg){
-  const a=(deg-90)*Math.PI/180;
-  return {x:CX+r*Math.cos(a), y:CY+r*Math.sin(a)};
-}
-/* Rounded polygon: walk the vertices, cutting each corner with a quadratic. */
-function roundedPoly(pts,r){
-  let d='';
-  const n=pts.length;
-  for(let i=0;i<n;i++){
-    const prev=pts[(i-1+n)%n], cur=pts[i], next=pts[(i+1)%n];
-    const v1={x:cur.x-prev.x,y:cur.y-prev.y}, v2={x:next.x-cur.x,y:next.y-cur.y};
-    const l1=Math.hypot(v1.x,v1.y)||1, l2=Math.hypot(v2.x,v2.y)||1;
-    const rr=Math.min(r,l1/2,l2/2);
-    const p1={x:cur.x-v1.x/l1*rr, y:cur.y-v1.y/l1*rr};
-    const p2={x:cur.x+v2.x/l2*rr, y:cur.y+v2.y/l2*rr};
-    d+=(i===0?`M${p1.x.toFixed(2)},${p1.y.toFixed(2)}`:`L${p1.x.toFixed(2)},${p1.y.toFixed(2)}`);
-    d+=`Q${cur.x.toFixed(2)},${cur.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
-  }
-  return d+'Z';
-}
-function petalPoints(mid){
-  return [
-    polar(R_BASE, mid-HALF),
-    polar(R_SHOULDER, mid-HALF),
-    polar(R_TIP, mid),
-    polar(R_SHOULDER, mid+HALF),
-    polar(R_BASE, mid+HALF)
-  ];
-}
-function petalPath(mid){ return roundedPoly(petalPoints(mid),9); }
-
-/* ── Fitting text inside a petal ──────────────────────────────────────
-   Labels are drawn horizontally, but the petals are tilted, so a line
-   that fits the top petal can overflow a diagonal one. For each petal we
-   measure the real horizontal span of its outline at the exact y of every
-   line, then step the font size (and nudge the block radially) until the
-   whole stack sits inside the shape and clear of the centre disc.
-──────────────────────────────────────────────────────────────────────*/
-const _mc=document.createElement('canvas').getContext('2d');
-const _wcache={};
-function textW(t,fs,ls,weight){
-  const key=t+'|'+fs+'|'+ls+'|'+weight;
-  if(_wcache[key]!==undefined)return _wcache[key];
-  _mc.font=`${weight} ${fs}px Inter, sans-serif`;
-  const w=_mc.measureText(t).width+ls*Math.max(0,t.length-1);
-  _wcache[key]=w;
-  return w;
-}
-function spanAtY(poly,y){
-  let xs=[];
-  for(let i=0;i<poly.length;i++){
-    const a=poly[i], b=poly[(i+1)%poly.length];
-    if((a.y<=y&&b.y>=y)||(b.y<=y&&a.y>=y)){
-      if(a.y===b.y){xs.push(a.x,b.x);}
-      else{const t=(y-a.y)/(b.y-a.y); xs.push(a.x+t*(b.x-a.x));}
-    }
-  }
-  if(xs.length<2)return null;
-  return {min:Math.min.apply(null,xs), max:Math.max.apply(null,xs)};
-}
-function polyCentroid(poly){
-  let a=0,cx=0,cy=0;
-  for(let i=0;i<poly.length;i++){
-    const p=poly[i], q=poly[(i+1)%poly.length];
-    const f=p.x*q.y-q.x*p.y;
-    a+=f; cx+=(p.x+q.x)*f; cy+=(p.y+q.y)*f;
-  }
-  a*=0.5;
-  return {x:cx/(6*a), y:cy/(6*a)};
-}
-const PAD=7;      // keep this much clear of the petal outline
-const DISC_PAD=6; // and this much clear of the centre disc
-function clearOfDisc(x,y){
-  return Math.hypot(x-CX,y-CY) > R_DISC+DISC_PAD;
-}
-function fitsAt(poly,cx,y,w){
-  const sp=spanAtY(poly,y);
-  if(!sp)return false;
-  if(cx-w/2 < sp.min+PAD || cx+w/2 > sp.max-PAD)return false;
-  return clearOfDisc(cx-w/2,y) && clearOfDisc(cx+w/2,y);
-}
-function layoutPetalAt(i,fs){
-  const mid=i*36;
-  const poly=petalPoints(mid);
-  const lines=QS[i].short;
-  const num=String(i+1).padStart(2,'0');
-  {
-    const cen=polyCentroid(poly);
-    const ax=Math.cos((mid-90)*Math.PI/180), ay=Math.sin((mid-90)*Math.PI/180);
-    for(const rOff of [0,6,-6,12,-12,18,-18,24,-24,30,-30,36,-36]){
-      /* slide along the petal's own axis, starting from its area centroid,
-         so the block sits in the visual middle of the shape */
-      const c={x:cen.x+ax*rOff, y:cen.y+ay*rOff};
-      const numFs=fs*1.18, iconS=fs*2.4, lineH=fs*1.32;
-      const totalH=numFs+3+iconS+5+lines.length*lineH;
-      let y=c.y-totalH/2, items=[], ok=true;
-      y+=numFs;
-      items.push({kind:'text',y:y,fs:numFs,w:textW(num,numFs,1.2,'700'),t:num,weight:'700',ls:1.2,fill:'#7d6a34'});
-      y+=3;
-      const iconTop=y; y+=iconS;
-      items.push({kind:'icon',y:iconTop,size:iconS});
-      y+=5;
-      lines.forEach(ln=>{
-        y+=lineH;
-        items.push({kind:'text',y:y,fs:fs,w:textW(ln,fs,0.8,'700'),t:ln,weight:'700',ls:0.8,fill:'#1e3a5f'});
-      });
-      /* The petal is tilted, so its axis is not the horizontal middle of the
-         shape at a given y. Centre the block on the average midpoint of the
-         spans it actually occupies, otherwise the text drifts to one side. */
-      let mids=[], nMid=0;
-      for(const it of items){
-        const ys = it.kind==='icon' ? [it.y+1,it.y+it.size-1]
-                                    : [it.y-0.28*it.fs, it.y-0.74*it.fs];
-        for(const yy of ys){
-          const sp=spanAtY(poly,yy);
-          if(sp){mids.push((sp.min+sp.max)/2);nMid++;}
-        }
-      }
-      if(!nMid){continue;}
-      const bx=mids.reduce((a,b)=>a+b,0)/nMid;
-      for(const it of items){
-        if(it.kind==='icon'){
-          if(!fitsAt(poly,bx,it.y+1,it.size)||!fitsAt(poly,bx,it.y+it.size-1,it.size)){ok=false;break;}
-        }else{
-          if(!fitsAt(poly,bx,it.y-0.28*it.fs,it.w)||!fitsAt(poly,bx,it.y-0.74*it.fs,it.w)){ok=false;break;}
-        }
-      }
-      if(ok)return {cx:bx,items:items};
-    }
-  }
-  return null;
-}
-/* One font size for the whole flower: the largest at which every petal
-   still fits. Keeps the ring visually even instead of letting each label
-   shrink independently. */
-let _fsCache=null;
-function commonFontSize(){
-  if(_fsCache!==null)return _fsCache;
-  for(let fs=12.4; fs>=5.0; fs-=0.2){
-    let all=true;
-    for(let i=0;i<QS.length;i++){ if(!layoutPetalAt(i,fs)){all=false;break;} }
-    if(all){_fsCache=fs;return fs;}
-  }
-  _fsCache=5.0;
-  return 5.0;
-}
-function layoutPetal(i){
-  const fs=commonFontSize();
-  const L=layoutPetalAt(i,fs);
-  if(L)return L;
-  const c=polyCentroid(petalPoints(i*36));
-  return {cx:c.x,items:[{kind:'text',y:c.y,fs:fs,w:0,t:QS[i].short.join(' '),weight:'700',ls:0.6,fill:'#1e3a5f'}]};
+function ringPath(i){
+  const r0=R_CORE+i*BAND+GAP/2;
+  const r1=R_CORE+(i+1)*BAND-GAP/2;
+  // two full circles as sub-paths; fill-rule evenodd punches out the inner one
+  const circ=r=>`M${(CX-r).toFixed(2)} ${CY}`
+    +`A${r} ${r} 0 1 0 ${(CX+r).toFixed(2)} ${CY}`
+    +`A${r} ${r} 0 1 0 ${(CX-r).toFixed(2)} ${CY}Z`;
+  return circ(r1)+circ(r0);
 }
 
 /* ═══════════════════════════════ DRAW ════════════════════════════════ */
-function drawFlower(){
+function drawRings(){
   const svg=document.getElementById('live-svg');
   const pct=indexScore();
-  const t=tier(pct);
   const started=answeredCount()>0;
-  const complete=answeredCount()===QS.length;
 
   let defs='';
-  [0,1,2,3].forEach(k=>{
-    defs+=`<linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1">
+  Object.keys(SHADE).forEach(k=>{
+    const id='g'+(k==='-'?'x':k);
+    defs+=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${SHADE[k].a}"/>
       <stop offset="100%" stop-color="${SHADE[k].b}"/>
     </linearGradient>`;
   });
 
   let h=`<defs>${defs}</defs>`;
-  h+=`<rect width="680" height="672" fill="#fdfcf9"/>`;
+  h+=`<rect width="640" height="640" fill="#fffdfa"/>`;
 
-  /* petals */
   QS.forEach((q,i)=>{
-    const mid=i*36;                    // criterion 1 at the top, clockwise
-    const lvl=ANS[i]?ANS[i].lvl:0;
-    h+=`<path d="${petalPath(mid)}" fill="url(#g${lvl})" stroke="#ffffff" stroke-width="1.2"/>`;
+    const lvl=ANS[i]?ANS[i].lvl:'-';
+    const id='g'+(lvl==='-'?'x':lvl);
+    h+=`<path d="${ringPath(i)}" fill="url(#${id})" fill-rule="evenodd"/>`;
   });
 
-  /* petal text blocks — number, icon, label stacked vertically on screen,
-     each sized to sit fully inside its own petal */
-  QS.forEach((q,i)=>{
-    const L=layoutPetal(i);
-    L.items.forEach(it=>{
-      if(it.kind==='icon'){
-        const sc=it.size/24;
-        h+=`<g transform="translate(${(L.cx-it.size/2).toFixed(2)},${it.y.toFixed(2)}) scale(${sc.toFixed(3)})">${ICONS[q.icon]}</g>`;
-      }else{
-        h+=`<text x="${L.cx.toFixed(2)}" y="${it.y.toFixed(2)}" text-anchor="middle"
-            font-family="Inter,sans-serif" font-size="${it.fs.toFixed(2)}" font-weight="${it.weight}"
-            letter-spacing="${it.ls}" fill="${it.fill}">${it.t}</text>`;
-      }
-    });
-  });
-
-  /* centre disc — the score and nothing else */
-  h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.6"/>`;
-  h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC-7}" fill="none" stroke="#e6d9ab" stroke-width="0.9"/>`;
-  h+=`<text x="${CX}" y="${CY+42}" text-anchor="middle" font-family="Inter,sans-serif"
-      font-size="${started?122:70}" font-weight="800" letter-spacing="-2"
-      fill="${started?'#c9a227':'#ded9cc'}">${started?pct:'– –'}</text>`;
+  /* centre disc and score */
+  h+=`<circle cx="${CX}" cy="${CY}" r="${R_CORE}" fill="#ffffff"/>`;
+  h+=`<text x="${CX}" y="${CY+29}" text-anchor="middle" font-family="Inter,sans-serif"
+      font-size="${started?86:52}" font-weight="800" letter-spacing="-2"
+      fill="${started?'#c25e12':'#e6e1d9'}">${started?pct:'– –'}</text>`;
 
   svg.innerHTML=h;
 }
-function escapeXml(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-function drawAll(){drawFlower();}
+function drawAll(){drawRings();}
 
 /* ═══════════════════════════════ SAVE / COPY ═════════════════════════
    Click the diagram to get a PNG: downloads it, and copies it to the
@@ -706,10 +456,10 @@ function saveSeal(){
   const svg=document.getElementById('live-svg');
   const canvas=document.getElementById('dl-canvas');
   const SCALE=5; // render well above screen size so the saved PNG stays crisp
-  const W=680*SCALE,H=672*SCALE;
+  const W=640*SCALE,H=640*SCALE;
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#fdfcf9';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fffdfa';ctx.fillRect(0,0,W,H);
 
   const clone=svg.cloneNode(true);
   const xmls=new XMLSerializer().serializeToString(clone);
@@ -721,7 +471,7 @@ function saveSeal(){
     URL.revokeObjectURL(url);
     canvas.toBlob(pngBlob=>{
       const a=document.createElement('a');
-      a.download='YAMI_result.png';
+      a.download='IMOGI_result.png';
       a.href=URL.createObjectURL(pngBlob);
       a.click();
       URL.revokeObjectURL(a.href);
@@ -740,10 +490,8 @@ function saveSeal(){
   img.src=url;
 }
 
-/* INIT — wait for the webfont so text measurement matches what renders */
+/* INIT */
 drawAll();
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{_wcacheReset();drawAll();});}
-function _wcacheReset(){for(const k in _wcache)delete _wcache[k];_fsCache=null;}
 </script>
 </body>
 </html>
