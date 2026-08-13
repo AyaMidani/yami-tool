@@ -22,8 +22,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 .hero p{margin-top:.35rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* LAYOUT */
-.app{display:grid;grid-template-columns:1fr 580px;gap:1.5rem;max-width:1600px;margin:0 auto;padding:1.5rem;align-items:start}
-@media(max-width:900px){
+.app{display:grid;grid-template-columns:1fr 660px;gap:1.5rem;max-width:1600px;margin:0 auto;padding:1.5rem;align-items:start}
+@media(max-width:1100px){
   .app{grid-template-columns:1fr}
   .sidebar{order:-1}
 }
@@ -78,13 +78,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 /* SIDEBAR */
 .sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:16px}
 .dcard{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;text-align:center}
-.method-field{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.5rem}
-.method-field label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.method-input{width:200px;border:1.5px solid var(--border);border-radius:5px;background:var(--white);
-  text-align:center;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:.35rem .5rem}
-.method-input:focus{outline:none;border-color:var(--gold)}
-.live-flower{width:100%;height:auto;max-width:540px;display:block;margin:0 auto;cursor:pointer}
+.live-flower{width:100%;height:auto;max-width:632px;display:block;margin:0 auto;cursor:pointer}
 .seal-hint{font-size:.72rem;color:var(--muted);margin-top:.6rem}
 .seal-hint.flash{color:#16a34a;font-weight:700}
 @media(max-width:900px){
@@ -107,11 +101,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 <!-- SIDEBAR -->
 <div class="sidebar">
   <div class="dcard">
-    <div class="method-field">
-      <label for="method-name">Method name</label>
-      <input class="method-input" id="method-name" value="METHOD A" maxlength="28" oninput="drawAll()"/>
-    </div>
-    <svg id="live-svg" class="live-flower" width="680" height="780" viewBox="0 0 680 780" xmlns="http://www.w3.org/2000/svg" onclick="saveSeal()"></svg>
+    <svg id="live-svg" class="live-flower" width="680" height="720" viewBox="0 0 680 720" xmlns="http://www.w3.org/2000/svg" onclick="saveSeal()"></svg>
     <div class="seal-hint" id="seal-hint">Click the diagram to save or copy it</div>
   </div>
 </div>
@@ -157,8 +147,7 @@ const QS=[
   "icon": "brain",
   "short": [
    "INTELLIGENT",
-   "ANALYTICAL",
-   "CAPABILITY"
+   "ANALYTICAL"
   ],
   "opts": [
    {
@@ -490,7 +479,7 @@ function indexScore(){
    joins, shaded by ITS OWN score: level 3 dark gold, 2 mid, 1 light,
    unanswered a pale neutral.
 ════════════════════════════════════════════════════════════════════════ */
-const CX=320, CY=424;
+const CX=320, CY=336;
 const R_BASE=112, R_SHOULDER=212, R_TIP=300;
 const HALF=17.5;          // degrees; leaves a hairline gap between petals
 const R_DISC=120;         // white centre disc
@@ -563,6 +552,16 @@ function spanAtY(poly,y){
   if(xs.length<2)return null;
   return {min:Math.min.apply(null,xs), max:Math.max.apply(null,xs)};
 }
+function polyCentroid(poly){
+  let a=0,cx=0,cy=0;
+  for(let i=0;i<poly.length;i++){
+    const p=poly[i], q=poly[(i+1)%poly.length];
+    const f=p.x*q.y-q.x*p.y;
+    a+=f; cx+=(p.x+q.x)*f; cy+=(p.y+q.y)*f;
+  }
+  a*=0.5;
+  return {x:cx/(6*a), y:cy/(6*a)};
+}
 const PAD=7;      // keep this much clear of the petal outline
 const DISC_PAD=6; // and this much clear of the centre disc
 function clearOfDisc(x,y){
@@ -580,29 +579,47 @@ function layoutPetalAt(i,fs){
   const lines=QS[i].short;
   const num=String(i+1).padStart(2,'0');
   {
-    for(const rOff of [0,6,-6,12,-12,18,-18,24,-24,30,-30]){
-      const c=polar(R_TEXT+rOff,mid);
-      const numFs=fs*0.92, iconS=fs*1.8, lineH=fs*1.3;
-      const totalH=numFs+2+iconS+4+lines.length*lineH;
+    const cen=polyCentroid(poly);
+    const ax=Math.cos((mid-90)*Math.PI/180), ay=Math.sin((mid-90)*Math.PI/180);
+    for(const rOff of [0,6,-6,12,-12,18,-18,24,-24,30,-30,36,-36]){
+      /* slide along the petal's own axis, starting from its area centroid,
+         so the block sits in the visual middle of the shape */
+      const c={x:cen.x+ax*rOff, y:cen.y+ay*rOff};
+      const numFs=fs*1.18, iconS=fs*2.4, lineH=fs*1.32;
+      const totalH=numFs+3+iconS+5+lines.length*lineH;
       let y=c.y-totalH/2, items=[], ok=true;
       y+=numFs;
-      items.push({kind:'text',y:y,fs:numFs,w:textW(num,numFs,1,'600'),t:num,weight:'600',ls:1,fill:'#8a7742'});
-      y+=2;
+      items.push({kind:'text',y:y,fs:numFs,w:textW(num,numFs,1.2,'700'),t:num,weight:'700',ls:1.2,fill:'#7d6a34'});
+      y+=3;
       const iconTop=y; y+=iconS;
       items.push({kind:'icon',y:iconTop,size:iconS});
-      y+=4;
+      y+=5;
       lines.forEach(ln=>{
         y+=lineH;
         items.push({kind:'text',y:y,fs:fs,w:textW(ln,fs,0.8,'700'),t:ln,weight:'700',ls:0.8,fill:'#1e3a5f'});
       });
+      /* The petal is tilted, so its axis is not the horizontal middle of the
+         shape at a given y. Centre the block on the average midpoint of the
+         spans it actually occupies, otherwise the text drifts to one side. */
+      let mids=[], nMid=0;
       for(const it of items){
-        if(it.kind==='icon'){
-          if(!fitsAt(poly,c.x,it.y+1,it.size)||!fitsAt(poly,c.x,it.y+it.size-1,it.size)){ok=false;break;}
-        }else{
-          if(!fitsAt(poly,c.x,it.y-0.28*it.fs,it.w)||!fitsAt(poly,c.x,it.y-0.74*it.fs,it.w)){ok=false;break;}
+        const ys = it.kind==='icon' ? [it.y+1,it.y+it.size-1]
+                                    : [it.y-0.28*it.fs, it.y-0.74*it.fs];
+        for(const yy of ys){
+          const sp=spanAtY(poly,yy);
+          if(sp){mids.push((sp.min+sp.max)/2);nMid++;}
         }
       }
-      if(ok)return {cx:c.x,items:items};
+      if(!nMid){continue;}
+      const bx=mids.reduce((a,b)=>a+b,0)/nMid;
+      for(const it of items){
+        if(it.kind==='icon'){
+          if(!fitsAt(poly,bx,it.y+1,it.size)||!fitsAt(poly,bx,it.y+it.size-1,it.size)){ok=false;break;}
+        }else{
+          if(!fitsAt(poly,bx,it.y-0.28*it.fs,it.w)||!fitsAt(poly,bx,it.y-0.74*it.fs,it.w)){ok=false;break;}
+        }
+      }
+      if(ok)return {cx:bx,items:items};
     }
   }
   return null;
@@ -625,17 +642,17 @@ function layoutPetal(i){
   const fs=commonFontSize();
   const L=layoutPetalAt(i,fs);
   if(L)return L;
-  const c=polar(R_TEXT,i*36);
+  const c=polyCentroid(petalPoints(i*36));
   return {cx:c.x,items:[{kind:'text',y:c.y,fs:fs,w:0,t:QS[i].short.join(' '),weight:'700',ls:0.6,fill:'#1e3a5f'}]};
 }
 
 /* ═══════════════════════════════ DRAW ════════════════════════════════ */
 function drawFlower(){
   const svg=document.getElementById('live-svg');
-  const method=(document.getElementById('method-name').value||'').trim();
   const pct=indexScore();
   const t=tier(pct);
   const started=answeredCount()>0;
+  const complete=answeredCount()===QS.length;
 
   let defs='';
   [0,1,2,3].forEach(k=>{
@@ -646,13 +663,7 @@ function drawFlower(){
   });
 
   let h=`<defs>${defs}</defs>`;
-  h+=`<rect width="680" height="780" fill="#fdfcf9"/>`;
-
-  /* method name */
-  if(method){
-    h+=`<text x="${CX}" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="26"
-        font-weight="600" letter-spacing="6" fill="#8b8577">${escapeXml(method)}</text>`;
-  }
+  h+=`<rect width="680" height="720" fill="#fdfcf9"/>`;
 
   /* petals */
   QS.forEach((q,i)=>{
@@ -677,39 +688,19 @@ function drawFlower(){
     });
   });
 
-  /* centre disc */
+  /* centre disc — the score and nothing else */
   h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.6"/>`;
   h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC-7}" fill="none" stroke="#e6d9ab" stroke-width="0.9"/>`;
-
-  h+=`<text x="${CX}" y="${CY-52}" text-anchor="middle" font-family="'Playfair Display',Georgia,serif"
-      font-size="43" font-weight="700" letter-spacing="3" fill="#1e3a5f">YAMI</text>`;
-  h+=`<text x="${CX}" y="${CY-31}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"
-      font-weight="600" letter-spacing="2.2" fill="#5a6b85">YELLOW ANALYTICAL</text>`;
-  h+=`<text x="${CX}" y="${CY-19}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9"
-      font-weight="600" letter-spacing="2.2" fill="#5a6b85">MODERNITY INDEX</text>`;
-
-  /* divider: line — dot — line */
-  h+=`<line x1="${CX-42}" y1="${CY-7}" x2="${CX-8}" y2="${CY-7}" stroke="#d9c98a" stroke-width="1.1"/>`;
-  h+=`<circle cx="${CX}" cy="${CY-7}" r="2.4" fill="#c9a227"/>`;
-  h+=`<line x1="${CX+8}" y1="${CY-7}" x2="${CX+42}" y2="${CY-7}" stroke="#d9c98a" stroke-width="1.1"/>`;
-
   h+=`<text x="${CX}" y="${CY+42}" text-anchor="middle" font-family="Inter,sans-serif"
-      font-size="${started?54:34}" font-weight="800" fill="${started?'#c9a227':'#ded9cc'}"
-      >${started?pct:'– –'}</text>`;
-  h+=`<text x="${CX}" y="${CY+58}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10"
-      font-weight="500" letter-spacing="1" fill="#8a8578">out of 100</text>`;
+      font-size="${started?122:70}" font-weight="800" letter-spacing="-2"
+      fill="${started?'#c9a227':'#ded9cc'}">${started?pct:'– –'}</text>`;
 
-  /* tier pill */
-  const pill=started?t.lbl:'INCOMPLETE';
-  const pw=Math.max(96, pill.length*8.2+26);
-  h+=`<rect x="${CX-pw/2}" y="${CY+68}" width="${pw}" height="21" rx="10.5"
-      fill="#f3f0e6" stroke="#e0d7bb" stroke-width="1"/>`;
-  h+=`<text x="${CX}" y="${CY+82.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.4"
-      font-weight="700" letter-spacing="1.6" fill="#8a7742">${pill}</text>`;
-
-  /* progress note under the flower */
-  h+=`<text x="${CX}" y="766" text-anchor="middle" font-family="Inter,sans-serif" font-size="10"
-      font-weight="500" letter-spacing=".6" fill="#a9a396">${answeredCount()} of ${QS.length} criteria scored &#183; raw ${rawPts()}/${MAXPTS}</text>`;
+  /* status line under the flower */
+  const status = complete ? t.lbl : 'INCOMPLETE';
+  h+=`<text x="${CX}" y="${CY+R_TIP+34}" text-anchor="middle" font-family="Inter,sans-serif"
+      font-size="15" font-weight="700" letter-spacing="3.4" fill="#8a7742">${status}</text>`;
+  h+=`<text x="${CX}" y="${CY+R_TIP+54}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5"
+      font-weight="500" letter-spacing=".6" fill="#a9a396">${answeredCount()} of ${QS.length} criteria scored &#183; raw ${rawPts()}/${MAXPTS} &#183; score out of 100</text>`;
 
   svg.innerHTML=h;
 }
@@ -725,8 +716,8 @@ function drawAll(){drawFlower();}
 function saveSeal(){
   const svg=document.getElementById('live-svg');
   const canvas=document.getElementById('dl-canvas');
-  const SCALE=3; // render well above screen size so the saved PNG stays crisp
-  const W=680*SCALE,H=780*SCALE;
+  const SCALE=5; // render well above screen size so the saved PNG stays crisp
+  const W=680*SCALE,H=720*SCALE;
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
   ctx.fillStyle='#fdfcf9';ctx.fillRect(0,0,W,H);
@@ -740,9 +731,8 @@ function saveSeal(){
     ctx.drawImage(img,0,0,W,H);
     URL.revokeObjectURL(url);
     canvas.toBlob(pngBlob=>{
-      const name=(document.getElementById('method-name').value||'YAMI').trim().replace(/[^\w-]+/g,'_');
       const a=document.createElement('a');
-      a.download='YAMI_'+(name||'result')+'.png';
+      a.download='YAMI_result.png';
       a.href=URL.createObjectURL(pngBlob);
       a.click();
       URL.revokeObjectURL(a.href);
