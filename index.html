@@ -44,12 +44,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
   font-size:.81rem;line-height:1.4}
 .qlabel b{font-weight:700;color:var(--navy)}
 .qlabel span{color:var(--muted);font-weight:500;margin-top:.15rem}
-.qanswer{flex:0 0 340px;max-width:340px;min-width:0;padding:.5rem .8rem;display:flex;align-items:center;
+.qanswer{flex:0 0 340px;max-width:340px;min-width:0;padding:.5rem .8rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem;
   border-left:1px solid var(--border);background:#fafbfc}
 
 /* Custom dropdown — a native <select> can't line-clamp its options, so
    answers get their own small popover list instead. */
 .cdrop{position:relative;width:100%;min-width:0}
+
 .cdrop-btn{width:100%;min-width:0;height:36px;padding:0 .55rem;border:1.5px solid var(--border);border-radius:4px;
   font-family:'Inter',sans-serif;font-size:.77rem;color:var(--ink);background:var(--white);cursor:pointer;
   display:flex;align-items:center;justify-content:space-between;gap:.4rem}
@@ -127,46 +128,46 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "0–1 major operations require manual intervention. Example: Online SPE–LC-MS/MS where sample preparation, extraction, injection, analysis, data processing, and reporting are automated; the analyst mainly loads samples and initiates the sequence."
+    "text": "0–1 major operations (e.g., online SPE–LC-MS/MS with all steps automated except sequence initiation by the analyst)."
    },
    {
     "lvl": 2,
-    "text": "2–3 major operations require manual intervention. Example: Manual SPE or DLLME followed by automated LC-MS/MS analysis and electronic data processing."
+    "text": "2–3 major operations (e.g. Manual SPE or DLLME followed by automated LC-MS/MS)."
    },
    {
     "lvl": 1,
-    "text": "≥4 major operations require manual intervention. Example: Conventional LLE–HPLC-UV involving manual extraction, phase separation, evaporation/reconstitution, injection, calculations, and reporting."
+    "text": "≥4 major operations (e.g. Conventional LLE–HPLC-UV)."
    }
   ]
  },
  {
   "n": "2",
-  "name": "Intelligent Analytical Capability",
-  "q": "To what extent is artificial intelligence used to enhance analytical functions?",
+  "name": "AI Capability",
+  "q": "What is the level of AI integration in analytical functions?",
   "icon": "brain",
   "short": [
-   "INTELLIGENT",
-   "ANALYTICAL"
+   "AI",
+   "CAPABILITY"
   ],
   "opts": [
    {
     "lvl": 3,
-    "text": "AI enables adaptive, predictive, or autonomous analytical functions. Example: AI predicts analytical outcomes, optimizes experimental conditions based on previous results, or detects previously unrecognized patterns in complex analytical data."
+    "text": "AI enables adaptive, predictive, or autonomous analytical functions. (e.g. AI predicts analytical outcomes, optimizes experimental conditions based on previous results)."
    },
    {
     "lvl": 2,
-    "text": "AI is used for a defined analytical function. Example: AI-assisted classification of samples, identification of spectral/chromatographic patterns, or prediction of analyte concentrations."
+    "text": "AI is used for a defined analytical function. (e.g. AI-assisted classification of samples, identification of spectral/chromatographic patterns)."
    },
    {
     "lvl": 1,
-    "text": "No AI-based analytical capability. Example: Conventional calibration models, predefined algorithms, statistical analysis, and rule-based data processing."
+    "text": "No AI-based analytical capability. (e.g. Conventional calibration models, predefined algorithms, rule-based data processing)."
    }
   ]
  },
  {
   "n": "3",
   "name": "Digitalization",
-  "q": "To what extent are data capture, processing, storage, and reporting performed digitally?",
+  "q": "What is the level of digitalization of data capture, processing, storage, and reporting?",
   "icon": "chip",
   "short": [
    "DIGITALIZATION"
@@ -174,22 +175,22 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Fully digital and paperless workflow with automated data transfer, processing, electronic storage, and reporting. Example: Instrument-to-LIMS data transfer with electronic records and audit trails."
+    "text": "Fully digital and paperless workflow (e.g. Automatic transfer of instrument results to a LIMS for electronic storage and reporting)."
    },
    {
     "lvl": 2,
-    "text": "Partially digital workflow with some manual data entry or documentation. Example: Electronic data acquisition followed by manual transfer of results to a spreadsheet."
+    "text": "Partially digital workflow with some manual data entry or documentation (e.g. Electronic data acquisition with manual transfer of results to a spreadsheet)."
    },
    {
     "lvl": 1,
-    "text": "Predominantly manual or paper-based workflow. Example: Handwritten records and manual calculation and transcription of results."
+    "text": "Predominantly manual or paper-based workflow. (e.g. Handwritten records and manual calculation)."
    }
   ]
  },
  {
   "n": "4",
   "name": "Miniaturization",
-  "q": "To what extent can the analytical method be implemented using miniaturized or reduced-scale systems?",
+  "q": "What is the level of miniaturization or scale reduction of the analytical method?",
   "icon": "shrink",
   "short": [
    "MINIATURIZATION"
@@ -197,45 +198,46 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Fully miniaturized or micro-scale format. Example: Microfluidic or lab-on-chip analysis using microliter-scale samples and reagents."
+    "text": "Fully miniaturized (e.g. Microfluidic or lab-on-chip analysis using microliter-scale samples and reagents or integrated nanosensors)."
    },
    {
     "lvl": 2,
-    "text": "Partially miniaturized or compact format. Example: Microscale extraction coupled with a compact benchtop analyzer."
+    "text": "Partially miniaturized or compact format (e.g. Microscale extraction coupled with a compact benchtop analyzer)."
    },
    {
     "lvl": 1,
-    "text": "Conventional full-scale laboratory format. Example: Standard-volume sample preparation coupled with conventional UHPLC-MS/MS."
+    "text": "Conventional full-scale laboratory format (e.g. Standard-volume sample preparation with LC systems)."
    }
   ]
  },
  {
   "n": "5",
-  "name": "Portability",
-  "q": "To what extent can the method be performed outside a centralized laboratory?",
+  "name": "On-site / Decentralized Analysis Capability",
+  "q": "What is the level of on-site/decentralized analysis capability of the method?",
   "icon": "briefcase",
   "short": [
-   "PORTABILITY"
+   "ON-SITE",
+   "ANALYSIS"
   ],
   "opts": [
    {
     "lvl": 3,
-    "text": "Fully field-deployable and independently operable. Example: Battery-powered handheld Raman used directly at a sampling site."
+    "text": "Full capability- Analysis can be performed directly at the sampling site with minimal external infrastructure (e.g. Battery-powered handheld Raman for on-site analysis; smartphone-based testing; wearable sensors; portable electrochemical sensors)."
    },
    {
     "lvl": 2,
-    "text": "Transportable but dependent on external infrastructure. Example: Portable FTIR requiring mains electricity and a computer."
+    "text": "Partial capability-Analysis can be performed outside a centralized laboratory but requires some external infrastructure or supporting equipment (e.g. Portable FTIR requiring a computer or external power; mobile laboratory systems; transportable analyzers)."
    },
    {
     "lvl": 1,
-    "text": "Laboratory-dependent. Example: Conventional LC-MS/MS requiring centralized laboratory infrastructure and mains electricity."
+    "text": "Laboratory-dependent- Analysis requires conventional laboratory facilities, and samples generally need to be transported to the laboratory (e.g. UHPLC-MS/MS; conventional GC-MS; laboratory NMR)."
    }
   ]
  },
  {
   "n": "6",
   "name": "Multiplexing",
-  "q": "How many analytes or analytical parameters can be measured simultaneously using the same analytical workflow?",
+  "q": "How many analytes can be determined simultaneously using the same analytical workflow?",
   "icon": "share",
   "short": [
    "MULTIPLEXING"
@@ -243,38 +245,51 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "≥20 analytes/parameters measured simultaneously."
+    "text": "≥20 analytes"
    },
    {
     "lvl": 2,
-    "text": "6–19 analytes/parameters measured simultaneously."
+    "text": "6–19 analytes"
    },
    {
     "lvl": 1,
-    "text": "1–5 analytes/parameters measured simultaneously."
+    "text": "1–5 analytes"
    }
-  ]
+  ],
+  "extra": {
+   "opts": [
+    {
+     "bonus": 3,
+     "text": "Multiparameter (more than 3)"
+    },
+    {
+     "bonus": 0,
+     "text": "Only one parameter measured"
+    }
+   ]
+  }
  },
  {
   "n": "7",
-  "name": "Sustainability",
-  "q": "To what extent does the method minimize hazardous chemicals, waste, energy, and resource consumption?",
+  "name": "Environmental impact",
+  "q": "What is the environmental impact of the analytical method?",
   "icon": "leaf",
   "short": [
-   "SUSTAINABILITY"
+   "ENVIRONMENTAL",
+   "IMPACT"
   ],
   "opts": [
    {
     "lvl": 3,
-    "text": "Very low environmental and resource burden. Example: Solvent-free or micro-scale analysis using very small quantities of low-hazard reagents and generating minimal waste."
+    "text": "Low environmental impact: Favorable environmental performance according to recognized assessment tools"
    },
    {
     "lvl": 2,
-    "text": "Moderately reduced environmental burden. Example: Miniaturized extraction substantially reducing solvent consumption and waste but still requiring organic solvents."
+    "text": "Moderate environmental impact: Intermediate environmental performance according to recognized assessment tools"
    },
    {
     "lvl": 1,
-    "text": "High environmental/resource burden. Example: Large-volume extraction using hazardous organic solvents with substantial waste generation."
+    "text": "High environmental impact: Unfavorable environmental performance according to recognized assessment tools"
    }
   ]
  },
@@ -289,11 +304,11 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "&gt;50 samples/h"
+    "text": "≥30 samples/h"
    },
    {
     "lvl": 2,
-    "text": "10–50 samples/h"
+    "text": "10–29 samples/h"
    },
    {
     "lvl": 1,
@@ -304,7 +319,7 @@ const QS=[
  {
   "n": "9",
   "name": "Analytical Performance",
-  "q": "How does the analytical performance compare with current established methods or applicable performance requirements?",
+  "q": "How does analytical performance compare with established methods or applicable requirements?",
   "icon": "target",
   "short": [
    "ANALYTICAL",
@@ -313,22 +328,22 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Superior analytical capability compared with current established methods or requirements. Example: Substantially lower detection limits with comparable or improved precision and accuracy in a complex matrix."
+    "text": "Superior analytical capability- Clearly exceeds established methods or requirements (e.g. Lower detection limits with improved precision and accuracy)."
    },
    {
     "lvl": 2,
-    "text": "Comparable analytical capability to current established methods or applicable requirements. Example: Sensitivity, accuracy, precision, and selectivity comparable to a validated reference method."
+    "text": "Comparable analytical capability — Meets or closely matches established methods or requirements (e.g. Similar sensitivity, accuracy, precision, selectivity)."
    },
    {
     "lvl": 1,
-    "text": "Inferior analytical capability compared with current established methods or requirements. Example: Higher detection limits, poorer precision, narrower working range, or greater matrix interference."
+    "text": "Inferior analytical capability- Falls below established methods or requirements (e.g. Higher detection limits, poorer precision, or greater matrix interference)."
    }
   ]
  },
  {
   "n": "10",
   "name": "Scalability",
-  "q": "To what extent can the analytical method be expanded from limited use to larger-scale or routine applications without major changes to the method?",
+  "q": "What is the scalability of the analytical method for larger-scale or routine applications?",
   "icon": "globe",
   "short": [
    "SCALABILITY"
@@ -336,15 +351,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Highly scalable; can be readily expanded to larger sample numbers, laboratories, or routine applications with minimal modification while maintaining analytical performance. Example: An automated LC-MS/MS workflow that can be expanded from research-scale analysis to routine high-volume testing using additional instruments or automated sample-handling capacity."
+    "text": "Highly scalable-readily expanded with minimal modification (e.g. Automated LC-MS/MS workflow readily expanded to high-throughput testing by increasing instrument or sample-handling capacity)."
    },
    {
     "lvl": 2,
-    "text": "Partially scalable; expansion is possible but requires some method modification, additional resources, or reoptimization. Example: An HPLC method that can be transferred to routine analysis after adjustment of sample preparation, instrument capacity, or operating conditions."
+    "text": "Partially scalable; requires some modification, additional resources or optimization (e.g. HPLC method requiring optimization of sample preparation or instrument capacity before routine expansion)."
    },
    {
     "lvl": 1,
-    "text": "Poorly scalable; substantial redevelopment, specialized resources, or major changes are required for larger-scale or routine implementation. Example: A labor-intensive method requiring extensive manual preparation or specialized equipment that cannot be readily expanded for routine testing."
+    "text": "Poorly scalable- expansion is inherently limited (e.g. Labor-intensive method requiring extensive manual preparation that limits expansion to routine testing)."
    }
   ]
  }
@@ -367,11 +382,14 @@ const MAXPTS=QS.length*3; // 30
 
 /* ═══════════════════════════════ STATE ═══════════════════════════════ */
 const ANS={}; // index -> {oi, lvl}
+const EXTRA={}; // index -> bool, for the second measure on criterion 6
 
 /* ═══════════════════════════════ ICONS ═══════════════════════════════
    Drawn on a 24×24 grid, navy stroke, scaled down into each petal.
 ════════════════════════════════════════════════════════════════════════ */
 const S='stroke="#1e3a5f" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+/* Five-point star for the parameter-multiplexing bonus */
+const STAR='<path d="M12 1.6l3.09 6.86 7.41.78-5.55 5.02 1.56 7.34L12 17.9l-6.51 3.7 1.56-7.34L1.5 9.24l7.41-.78z" fill="#1e3a5f" stroke="none"/>';
 const ICONS={
   /* Human Intervention — an operator at the bench */
   person:`<circle cx="12" cy="6" r="3.2" ${S}/><path d="M5.5 20c0-3.6 2.9-6.4 6.5-6.4s6.5 2.8 6.5 6.4" ${S}/>`,
@@ -416,6 +434,15 @@ function renderAll(){
               ${q.opts.map((o,oi)=>`<div class="cdrop-opt" onclick="pick(${i},${oi})"><span>${stripDot(o.text)}</span></div>`).join('')}
             </div>
           </div>
+          ${q.extra?`<div class="cdrop">
+            <button type="button" class="cdrop-btn" id="cdrop-btn-x${i}" onclick="toggleDrop('x${i}')">
+              <span class="cdrop-btn-label" id="cdrop-label-x${i}">Select...</span>
+              <span class="cdrop-caret">&#9662;</span>
+            </button>
+            <div class="cdrop-menu" id="cdrop-menu-x${i}">
+              ${q.extra.opts.map((o,oi)=>`<div class="cdrop-opt" onclick="pickExtra(${i},${oi})"><span>${o.text}</span></div>`).join('')}
+            </div>
+          </div>`:''}
         </div>
       </div>`;
   });
@@ -463,13 +490,34 @@ function pick(i,oi){
   drawAll();
 }
 
+function pickExtra(i,oi){
+  const o=QS[i].extra.opts[oi];
+  EXTRA[i]=o.bonus;
+  _fsCache=null;
+  const label=document.getElementById('cdrop-label-x'+i);
+  label.textContent=snippet(o.text,7);
+  label.title=o.text;
+  document.getElementById('cdrop-btn-x'+i).classList.add('answered');
+  document.getElementById('cdrop-menu-x'+i).classList.remove('open','drop-up');
+  openMenu=null;
+  drawAll();
+}
+
 function rawPts(){
   let s=0; Object.values(ANS).forEach(v=>s+=v.lvl); return s;
 }
 function answeredCount(){return Object.keys(ANS).length;}
+function bonusPts(){
+  let b=0; Object.values(EXTRA).forEach(v=>b+=v); return b;
+}
 function indexScore(){
-  // Reported out of 100 across the full 10-criterion scale.
-  return Math.round(rawPts()/MAXPTS*100);
+  // raw/30 x 100 to one decimal, plus the parameter-multiplexing bonus.
+  return rawPts()/MAXPTS*100+bonusPts();
+}
+function fmtScore(v){
+  // one decimal, as in 83.3 / 88.3, but a whole number stays whole
+  const r=Math.round(v*10)/10;
+  return Number.isInteger(r)?String(r):r.toFixed(1);
 }
 
 /* ═══════════════════════════════ FLOWER GEOMETRY ═════════════════════
@@ -585,9 +633,15 @@ function layoutPetalAt(i,fs){
          so the block sits in the visual middle of the shape */
       const c={x:cen.x+ax*rOff, y:cen.y+ay*rOff};
       const numFs=fs*1.18, iconS=fs*2.4, lineH=fs*1.32;
-      const totalH=numFs+3+iconS+5+lines.length*lineH;
+      const totalH=numFs+3+iconS+5+lines.length*lineH+(EXTRA[i]>0?fs*1.7+2+numFs:0);
       let y=c.y-totalH/2, items=[], ok=true;
       y+=numFs;
+      if(EXTRA[i]>0){
+        const st=fs*1.7;
+        items.push({kind:'star',y:y-numFs,size:st});
+        y+=st+2;
+      }
+      y+=(EXTRA[i]>0?numFs:0);
       items.push({kind:'text',y:y,fs:numFs,w:textW(num,numFs,1.2,'700'),t:num,weight:'700',ls:1.2,fill:'#7d6a34'});
       y+=3;
       const iconTop=y; y+=iconS;
@@ -602,7 +656,7 @@ function layoutPetalAt(i,fs){
          spans it actually occupies, otherwise the text drifts to one side. */
       let mids=[], nMid=0;
       for(const it of items){
-        const ys = it.kind==='icon' ? [it.y+1,it.y+it.size-1]
+        const ys = (it.kind==='icon'||it.kind==='star') ? [it.y+1,it.y+it.size-1]
                                     : [it.y-0.28*it.fs, it.y-0.74*it.fs];
         for(const yy of ys){
           const sp=spanAtY(poly,yy);
@@ -612,7 +666,7 @@ function layoutPetalAt(i,fs){
       if(!nMid){continue;}
       const bx=mids.reduce((a,b)=>a+b,0)/nMid;
       for(const it of items){
-        if(it.kind==='icon'){
+        if(it.kind==='icon'||it.kind==='star'){
           if(!fitsAt(poly,bx,it.y+1,it.size)||!fitsAt(poly,bx,it.y+it.size-1,it.size)){ok=false;break;}
         }else{
           if(!fitsAt(poly,bx,it.y-0.28*it.fs,it.w)||!fitsAt(poly,bx,it.y-0.74*it.fs,it.w)){ok=false;break;}
@@ -676,7 +730,9 @@ function drawFlower(){
   QS.forEach((q,i)=>{
     const L=layoutPetal(i);
     L.items.forEach(it=>{
-      if(it.kind==='icon'){
+      if(it.kind==='star'){
+        h+=`<g transform="translate(${(L.cx-it.size/2).toFixed(2)},${it.y.toFixed(2)}) scale(${(it.size/24).toFixed(3)})">${STAR}</g>`;
+      }else if(it.kind==='icon'){
         const sc=it.size/24;
         h+=`<g transform="translate(${(L.cx-it.size/2).toFixed(2)},${it.y.toFixed(2)}) scale(${sc.toFixed(3)})">${ICONS[q.icon]}</g>`;
       }else{
@@ -690,9 +746,12 @@ function drawFlower(){
   /* centre disc — the score and nothing else */
   h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.6"/>`;
   h+=`<circle cx="${CX}" cy="${CY}" r="${R_DISC-7}" fill="none" stroke="#e6d9ab" stroke-width="0.9"/>`;
-  h+=`<text x="${CX}" y="${CY+42}" text-anchor="middle" font-family="Inter,sans-serif"
-      font-size="${started?122:70}" font-weight="800" letter-spacing="-2"
-      fill="${started?'#c9a227':'#ded9cc'}">${started?pct:'– –'}</text>`;
+  const scoreTxt=started?fmtScore(pct):'– –';
+  // keep the number inside the disc whatever its length
+  const scoreFs=started?Math.min(122,(2*R_DISC-34)/(scoreTxt.length*0.60)):70;
+  h+=`<text x="${CX}" y="${CY+scoreFs*0.35}" text-anchor="middle" font-family="Inter,sans-serif"
+      font-size="${scoreFs.toFixed(1)}" font-weight="800" letter-spacing="-2"
+      fill="${started?'#c9a227':'#ded9cc'}">${scoreTxt}</text>`;
 
   svg.innerHTML=h;
 }
