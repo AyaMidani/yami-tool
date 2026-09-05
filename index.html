@@ -30,8 +30,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-he
 .qtable>*:first-child{border-top-left-radius:var(--radius);border-top-right-radius:var(--radius)}
 .qtable>*:last-child{border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);border-bottom:none}
 .qghead{padding:.7rem 1.1rem;font-size:.92rem;font-weight:800;letter-spacing:.02em;
-  background:var(--navy);color:white;display:flex;justify-content:space-between;gap:1rem}
-.qghead .cmax{font-weight:600;opacity:.8}
+  background:var(--accent);color:white;display:flex;justify-content:space-between;gap:1rem}
 
 .qrow{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
 .qlabel{flex:1 1 0%;min-width:0;padding:.7rem .95rem;display:flex;flex-direction:column;justify-content:center;
@@ -115,15 +114,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "0–1 major operations (e.g. online SPE–LC-MS/MS with all steps automated except sequence initiation)"
+    "text": "0–2 major manual interventions (e.g. online SPE–LC-MS/MS with automated sample preparation and analysis, except routine sequence initiation or sample loading)"
    },
    {
     "lvl": 2,
-    "text": "2–3 major operations (e.g. manual SPE or DLLME followed by automated LC-MS/MS)"
+    "text": "3–5 major manual interventions (e.g. manual SPE or DLLME followed by automated LC-MS/MS analysis)"
    },
    {
     "lvl": 1,
-    "text": "≥4 major operations (e.g. conventional LLE–HPLC-UV)"
+    "text": "≥6 major manual interventions (e.g. conventional LLE–HPLC-UV involving multiple manual extraction, transfer, concentration, and filtration steps)"
    }
   ]
  },
@@ -186,15 +185,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Clearly exceeds established methods or requirements (e.g. lower detection limits with improved precision and accuracy)"
+    "text": "All relevant analytical performance parameters are validated and demonstrated to meet or exceed established requirements or benchmark methods"
    },
    {
     "lvl": 2,
-    "text": "Meets or closely matches established methods or requirements (e.g. similar sensitivity, accuracy, precision, selectivity)"
+    "text": "Most, but not all, relevant analytical performance parameters are validated against established requirements or benchmarks"
    },
    {
     "lvl": 1,
-    "text": "Falls below established methods or requirements (e.g. higher detection limits, poorer precision, greater matrix interference)"
+    "text": "Analytical performance parameters are not adequately validated or demonstrated against established requirements or benchmarks"
    }
   ],
   "extra": {
@@ -222,15 +221,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "Demonstrated robustness across operators, instruments or laboratories; transferable to routine use without re-development"
+    "text": "Highly scalable — the technique can readily accommodate increased sample numbers or processing capacity without fundamental modification of the method (e.g. SPE: cartridges/96-well plates allow parallel processing; LC: autosampler and batch analysis allow large numbers of samples to be analyzed routinely; SPE–LC-MS/MS: extraction and analysis can be integrated into automated/high-throughput workflows)"
    },
    {
     "lvl": 2,
-    "text": "Validated on real samples in the intended setting; no cross-laboratory or robustness data"
+    "text": "Moderately scalable — the technique can be scaled, but minor-to-moderate optimization, additional equipment or procedural adjustments are required (e.g. DLLME: increasing sample numbers may require optimization of extraction/centrifugation capacity or parallel processing; LLE: larger batches require larger volumes and additional separation capacity; HPLC: higher throughput may require shorter gradients, larger batches or additional instrument time)"
    },
    {
     "lvl": 1,
-    "text": "Transferability inherently limited or explicitly qualified by the authors"
+    "text": "Poorly scalable — scaling to routine/high-throughput application is difficult or impractical because the technique is highly labor-intensive, inherently low-capacity, or requires major redevelopment (e.g. single-sample DLLME: manual solvent addition, vortexing, centrifugation and phase collection; dispersive microextraction: multiple manual steps; off-line evaporation/reconstitution: extensive manual handling)"
    }
   ]
  },
@@ -355,7 +354,7 @@ const QS=[
    "opts": [
     {
      "bonus": 3,
-     "text": "Simultaneous determination of more than three parameters ★ +3"
+     "text": "Simultaneous determination of more than three parameters"
     },
     {
      "bonus": 0,
@@ -411,7 +410,7 @@ function renderAll(){
   let html='';
   DIMS.forEach(d=>{
     html+='<div class="qtable">';
-    html+=`<div class="qghead"><span>${d}</span><span class="cmax" id="dim-${d.replace(/ /g,'_')}"></span></div>`;
+    html+=`<div class="qghead"><span>${d}</span></div>`;
     inDim(d).forEach(({q,i})=>{
       html+=`
       <div class="qrow">
@@ -632,19 +631,19 @@ function dimArcs(){
   const R=R_TIP+20;      // the drawn line
   const RT=R+15;         // the label, set clear of it
   const spans=[
-    {d:'Core Modernity',     a0:34,  a1:146, sweep:1, id:'arcCore'},
-    {d:'Advanced Modernity', a0:326, a1:214, sweep:0, id:'arcAdv'}
+    {d:'Core Modernity',     a0:34,  a1:146, sweep:1, id:'arcCore', t0:146, t1:34,  tsweep:0},
+    {d:'Advanced Modernity', a0:326, a1:214, sweep:0, id:'arcAdv',  t0:214, t1:326, tsweep:1}
   ];
   let h='<defs>';
   spans.forEach(s=>{
     h+=`<path id="${s.id}" d="${arcPath(R,s.a0,s.a1,s.sweep)}" fill="none"/>`;
-    h+=`<path id="${s.id}T" d="${arcPath(RT,s.a0,s.a1,s.sweep)}" fill="none"/>`;
+    h+=`<path id="${s.id}T" d="${arcPath(RT,s.t0,s.t1,s.tsweep)}" fill="none"/>`;
   });
   h+='</defs>';
   spans.forEach(s=>{
     h+=`<use href="#${s.id}" stroke="#1e3a5f" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
     h+=`<text font-family="Inter,sans-serif" font-size="10.5" font-weight="600" letter-spacing="4.2" fill="#1e3a5f">`
-     + `<textPath href="#${s.id}T" startOffset="50%" text-anchor="middle" side="left">`
+     + `<textPath href="#${s.id}T" startOffset="50%" text-anchor="middle">`
      + `${s.d.toUpperCase()}</textPath></text>`;
   });
   return h;
@@ -686,11 +685,6 @@ function drawWheel(){
       fill="${done?'#b8860b':'#e0dccf'}">${txt}</text>`;
 
   svg.innerHTML=h;
-
-  DIMS.forEach(d=>{
-    const el=document.getElementById('dim-'+d.replace(/ /g,'_'));
-    if(el)el.textContent=dimRaw(d)+' / '+DIM_MAX+'  ·  '+fmtScore(dimPct(d))+'%';
-  });
 }
 function drawAll(){drawWheel();}
 
