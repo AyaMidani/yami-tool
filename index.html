@@ -114,15 +114,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "0–2 major manual interventions (e.g. online SPE–LC-MS/MS with automated sample preparation and analysis, except routine sequence initiation or sample loading)"
+    "text": "0–1 major manual interventions (e.g. online SPE–LC-MS/MS with automated sample preparation and analysis, except routine sequence initiation or sample loading)"
    },
    {
     "lvl": 2,
-    "text": "3–5 major manual interventions (e.g. manual SPE or DLLME followed by automated LC-MS/MS analysis)"
+    "text": "2–3 major manual interventions (e.g. manual SPE or DLLME followed by automated LC-MS/MS analysis)"
    },
    {
     "lvl": 1,
-    "text": "≥6 major manual interventions (e.g. conventional LLE–HPLC-UV involving multiple manual extraction, transfer, concentration, and filtration steps)"
+    "text": "≥4 major manual interventions (e.g. conventional LLE–HPLC-UV involving multiple manual extraction, transfer, concentration, and filtration steps)"
    }
   ]
  },
@@ -161,7 +161,7 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "≥30 samples/h"
+    "text": "≥30 samples/h or demonstrated continuous monitoring with repeated instrumental signal acquisition and minimal operator intervention"
    },
    {
     "lvl": 2,
@@ -245,15 +245,15 @@ const QS=[
   "opts": [
    {
     "lvl": 3,
-    "text": "AI enables adaptive, predictive or autonomous analytical functions (e.g. AI predicts analytical outcomes or optimizes experimental conditions from previous results)"
+    "text": "AI demonstrates predictive, adaptive or autonomous functions during development, optimization or analysis (e.g., predicting and verifying untested conditions)"
    },
    {
     "lvl": 2,
-    "text": "AI performs a defined analytical function (e.g. AI-assisted sample classification, identification of spectral or chromatographic patterns)"
+    "text": "AI supports analytical interpretation, data-driven parameter selection, optimization of a method, or classification of analytical results"
    },
    {
     "lvl": 1,
-    "text": "No AI-based analytical capability (e.g. conventional calibration models, predefined algorithms, rule-based data processing)"
+    "text": "No substantive AI contribution to analytical decisions; conventional regression, predefined algorithms, or editorial AI only"
    }
   ]
  },
@@ -354,11 +354,11 @@ const QS=[
    "opts": [
     {
      "bonus": 3,
-     "text": "Simultaneous determination of more than three parameters"
+     "text": "More than three distinct analytical response modalities are acquired from a single sample introduction"
     },
     {
      "bonus": 0,
-     "text": "Three parameters or fewer"
+     "text": "Three or fewer distinct analytical response modalities"
     }
    ]
   }
@@ -370,7 +370,7 @@ const DIM_MAX=15; // five criteria x 3 points
 
 /* Classification bands, Table 2 of the manuscript. */
 const BANDS=[
-  {min:65,  lbl:'HIGHLY MODERN',    col:'#b8860b'},
+  {min:75,  lbl:'HIGHLY MODERN',    col:'#b8860b'},
   {min:50,  lbl:'MODERATELY MODERN',col:'#d9a520'},
   {min:0,   lbl:'CONVENTIONAL',     col:'#e8cf86'}
 ];
@@ -395,6 +395,8 @@ function dimRaw(d){
   let pts=0; inDim(d).forEach(({i})=>{if(ANS[i])pts+=ANS[i].lvl;});
   return pts;
 }
+function dimDone(d){return inDim(d).every(({i})=>ANS[i]);}
+function dimLabel(d){return dimDone(d)?` (${fmtScore(dimPct(d))}%)`:'';}
 function indexScore(){
   const base=DIMS.reduce((a,d)=>a+DIM_W[d]*dimPct(d),0);
   const bonus=Object.values(EXTRA).reduce((a,v)=>a+(v||0),0);
@@ -410,7 +412,7 @@ function renderAll(){
   let html='';
   DIMS.forEach(d=>{
     html+='<div class="qtable">';
-    html+=`<div class="qghead"><span>${d}</span></div>`;
+    html+=`<div class="qghead"><span>${d}<span id="dimpct-${DIMS.indexOf(d)}"></span></span></div>`;
     inDim(d).forEach(({q,i})=>{
       html+=`
       <div class="qrow">
@@ -644,7 +646,7 @@ function dimArcs(){
     h+=`<use href="#${s.id}" stroke="#1e3a5f" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
     h+=`<text font-family="Inter,sans-serif" font-size="10.5" font-weight="600" letter-spacing="4.2" fill="#1e3a5f">`
      + `<textPath href="#${s.id}T" startOffset="50%" text-anchor="middle">`
-     + `${s.d.toUpperCase()}</textPath></text>`;
+     + `${s.d.toUpperCase()}${dimLabel(s.d)}</textPath></text>`;
   });
   return h;
 }
@@ -686,7 +688,10 @@ function drawWheel(){
 
   svg.innerHTML=h;
 }
-function drawAll(){drawWheel();}
+function drawAll(){
+  DIMS.forEach((d,k)=>{const el=document.getElementById('dimpct-'+k);if(el)el.textContent=dimLabel(d);});
+  drawWheel();
+}
 
 /* ═══════════════════════════════ SAVE / COPY ═════════════════════════ */
 function saveSeal(){
